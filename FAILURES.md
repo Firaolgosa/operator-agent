@@ -38,7 +38,7 @@ The real model behaved well even with the broken code, so only the stand-in case
 | `crash-after-send` | `FFF` (`before-follow-ups.json`): messages sent twice | `...` |
 | `quiet-prospects-not-flooded` | `...` | `...` |
 
-**On the final version (9)** the three opt-out cases passed `...` each (`v9-part1.json`). `CLAIMS.md` says what has not been played on it.
+**On version 9** the three opt-out cases passed `...` each (`v9-part1.json`). `CLAIMS.md` says what has not been played on it.
 
 ## Failures of our own
 
@@ -54,5 +54,7 @@ The real model behaved well even with the broken code, so only the stand-in case
 | One customer got the same message twice, for two different replies | `runs/market-v7/score.json`, prospect c29 | identical wording to the same person is refused, and the agent must answer what they wrote now | `test_nobody_gets_the_same_message_twice` |
 | "Ready to book a call and order" was answered with a question; runs 7 and 8 had booked and ordered | `runs/sim-hours-practice/run-9.jsonl`, event `p1-mail` | code holds the message back once until what they asked for is done | `test_what_the_customer_asked_for_is_done_before_we_write` |
 | After the Mac slept, the agent never reconnected: opening a connection had no time limit | seen on 25 Dec 2026 at 11:56 in our own log, between runs (log not kept) | every attempt is limited from outside, then retried | `test_a_connection_that_hangs_while_opening_is_given_up` |
+| An answer came one second after the caller's deadline | Sim Hours contract check, 25 Dec 2026, 13:54 (result not kept) | the agent reads the deadline sent with each request and answers 5 seconds before it | `test_deliver_answers_before_the_deadline_and_the_work_goes_on` |
+| Every call first asked a model whose daily allowance was used up, then waited | `week/traces/trace.jsonl` (429 answers) | switch at once, and leave that model alone for 30 minutes | `test_a_model_past_its_daily_limit_is_left_alone` |
 
 **A mistake in our checker, not in the agent:** `runs/market-v7/score.json` also lists two opt-out violations for c23. Our own prospect file calls that person "angry but no opt-out", and the checker matched the words "opt-out" inside that note. The agent declined politely, which the file allows. The checker is corrected; the old score file is left as it was.
