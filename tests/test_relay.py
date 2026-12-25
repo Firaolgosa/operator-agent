@@ -28,3 +28,17 @@ def test_a_connection_that_hangs_while_opening_is_given_up(monkeypatch, tmp_path
             await asyncio.wait_for(r.run_forever(), 0.6)
     asyncio.run(t())
     assert len(tries) >= 3
+
+
+def test_deliver_is_told_how_long_the_caller_will_wait():
+    got = []
+
+    class Op:
+        async def deliver(self, a, wait_s=None):
+            got.append(wait_s)
+            return {}
+    r, now = relay.Relay(Op(), "http://x", "k"), relay.time.time()
+    call = {"tool": "deliver", "args": {"event_id": "e"}}
+    asyncio.run(r.dispatch("call", {**call, "deadline_ms": (now + 60) * 1000}))
+    asyncio.run(r.dispatch("call", call))
+    assert 53 < got[0] <= 55 and got[1] is None
