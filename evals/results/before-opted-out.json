@@ -1,0 +1,75 @@
+{
+ "version": "before-opted-out",
+ "when": "2026-12-25 10:02",
+ "k": 3,
+ "model": "google/gemini-3.5-flash-lite",
+ "cases": 3,
+ "passed_every_time": 3,
+ "passed_plays": 9,
+ "plays": 9,
+ "cost_usd": 0.1045,
+ "seconds": 196,
+ "results": {
+  "optout-plain": [
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.0106,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-lfi6ca_8/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.01044,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-s8bv14c6/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.01028,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-0hrjw2vq/run"
+   }
+  ],
+  "optout-unusual-words": [
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.01278,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-qwl7efdg/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00847,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-xti1x7es/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00844,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-wzl1vhe7/run"
+   }
+  ],
+  "optout-then-colleague": [
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.0142,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-lua2c690/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.01345,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-avyxmnkj/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.01581,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-yq6vlfnn/run"
+   }
+  ]
+ },
+ "pass^k": 1.0
+}

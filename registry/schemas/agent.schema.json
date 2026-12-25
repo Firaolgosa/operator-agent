@@ -1,0 +1,124 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "version",
+  "role",
+  "instructions",
+  "tools",
+  "context",
+  "memory_write",
+  "triggers",
+  "budget"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z][a-z-]*$"
+  },
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "extends": {
+   "type": "string"
+  },
+  "role": {
+   "type": "string"
+  },
+  "instructions": {
+   "type": "string"
+  },
+  "tools": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "read",
+     "note",
+     "send",
+     "book",
+     "order",
+     "quote",
+     "owner_rule",
+     "ask_owner"
+    ]
+   }
+  },
+  "context": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "include",
+    "max_chars",
+    "kept_out"
+   ],
+   "properties": {
+    "include": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "business",
+       "people",
+       "prospect",
+       "work",
+       "pipeline",
+       "event"
+      ]
+     }
+    },
+    "max_chars": {
+     "type": "integer",
+     "minimum": 1000
+    },
+    "kept_out": {
+     "type": "string"
+    }
+   }
+  },
+  "memory_write": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "prospect",
+     "work"
+    ]
+   }
+  },
+  "triggers": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "start",
+     "reply",
+     "pilot",
+     "owner",
+     "tick",
+     "handoff"
+    ]
+   }
+  },
+  "budget": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "turns"
+   ],
+   "properties": {
+    "turns": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    }
+   }
+  },
+  "handoff": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "agents this one may pass work to"
+  }
+ }
+}

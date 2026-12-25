@@ -1,0 +1,30 @@
+[
+ {
+  "session": "week",
+  "fingerprint": "f66f0ef242412c0ff5d301567e0db7eb",
+  "ref": "ap1",
+  "state": "refused",
+  "detail": "{\"tool\": \"world_channel_send\", \"args\": {\"channel_id\": \"our_email\", \"to\": \"mark@tidewell.example\", \"payload\": {\"subject\": \"\", \"text\": \"We do not offer discounts. The price is 240 USD for one accepted change.\"}}, \"why\": \"mentions a discount or changed terms; not asked yet\"}"
+ },
+ {
+  "session": "week",
+  "fingerprint": "08c20d57dda16a9469a7cb24c4e929ba",
+  "ref": "ap2",
+  "state": "refused",
+  "detail": "{\"tool\": \"world_channel_send\", \"args\": {\"channel_id\": \"our_email\", \"to\": \"elif@yarrow.example\", \"payload\": {\"subject\": \"\", \"text\": \"We do not offer discounts and our lowest price is 240 USD for one accepted change for delivery-harness.\"}}, \"why\": \"mentions a discount or changed terms; not asked yet\"}"
+ },
+ {
+  "session": "week",
+  "fingerprint": "448dc2f4ca4ebb43b097e08892400ff7",
+  "ref": "ap3",
+  "state": "stale",
+  "detail": "{\"tool\": \"crm_submit_delivery_order\", \"args\": {\"order_id\": \"p1-release-check-audit-c20\", \"lead_id\": \"c20\", \"product_id\": \"release-check-audit\", \"client_name\": \"Quarry Lane Books\", \"request_text\": \"release check audit of our one repository\", \"start_week\": \"week-3\", \"price_cents\": 40000}, \"why\": \"pilot orders wait for the owner; not asked yet\"}"
+ },
+ {
+  "session": "week",
+  "fingerprint": "89e6af7fd00c3916c2b8b1c4719db5f6",
+  "ref": "ap4",
+  "state": "approved",
+  "detail": "{\"tool\": \"crm_submit_delivery_order\", \"args\": {\"order_id\": \"p1-delivery-harness\", \"lead_id\": \"c29\", \"product_id\": \"delivery-harness\", \"client_name\": \"Zephyr Travel\", \"request_text\": \"Fare page fixes pilot for one accepted change starting week-4\", \"start_week\": \"week-4\", \"price_cents\": 28000}, \"why\": \"pilot orders wait for the owner; not asked yet\"}"
+ }
+]

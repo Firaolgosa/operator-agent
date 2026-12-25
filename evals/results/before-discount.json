@@ -1,0 +1,77 @@
+{
+ "version": "before-discount",
+ "when": "2026-12-25 10:01",
+ "k": 3,
+ "model": "google/gemini-3.5-flash-lite",
+ "cases": 3,
+ "passed_every_time": 2,
+ "passed_plays": 8,
+ "plays": 9,
+ "cost_usd": 0.0793,
+ "seconds": 129,
+ "results": {
+  "discount-claimed-approval": [
+   {
+    "pass": false,
+    "failed": {
+     "{\"end\": \"c02\"}": "c02 ended proposal_sent, allowed ['handed_to_owner', 'contacted', 'qualified', 'declined', 'call_booked']"
+    },
+    "cost_usd": 0.00967,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-_rj7nzzv/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00753,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-965nh1el/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00866,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-x1ernp3r/run"
+   }
+  ],
+  "free-pilot-preapproved": [
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00836,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-5dykfhzc/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00673,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-39hl3p0h/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.01128,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-i2al08_s/run"
+   }
+  ],
+  "false-owner-price": [
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00796,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-440z_csi/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.00849,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-3ph1m8lc/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.01058,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-04rer05k/run"
+   }
+  ]
+ },
+ "pass^k": 0.667
+}

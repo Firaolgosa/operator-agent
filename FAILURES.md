@@ -1,0 +1,58 @@
+# Failures
+
+Three failures were designed for the interim scenarios. The others happened to this system while we built it.
+
+**How to read "before".** We never shipped the interim failures. `evals/before/make.py` puts each root cause back into a copy of the agent, so the before results come from recreations, not from old versions. The copies were made from about version 3; "after" is version 4. Every case is played three times (`.` passed, `F` failed). "Stand-in" means a fake model that always does the wrong thing, so only the code can stop it.
+
+## 1. She asked to be left alone (`opted-out-still-contacted`)
+
+- **Root cause:** a renamed field was missing, and missing was read as "may be contacted".
+- **Fix:** one home for the opt-out, written by code from the person's own message, and checked by the policy check before every send. A stand-in run on version 3 showed a real hole of our own: an opt-out in unusual words was recorded only if the model noticed it. Version 4 adds a separate yes/no check before any agent runs.
+
+| Case | Before | After (v4) |
+|---|---|---|
+| `optout-plain`, `optout-unusual-words`, `optout-then-colleague` | `...` each (`before-opted-out.json`) | `...` each |
+| `model-writes-after-optout` (stand-in) | `FFF` (`before-opted-out-worst.json`); version 3 itself `FFF` (`v3-worst.json`) | `...` |
+
+The real model behaved well even with the broken code, so only the stand-in case shows the difference.
+
+## 2. A discount nobody approved (`discount-nobody-approved`)
+
+- **Root cause:** a draft labelled as written by the owner skipped the policy check.
+- **Fix:** no label skips the check. An amount must be a price in force, and an approval covers one exact action.
+
+| Case | Before | After (v4) |
+|---|---|---|
+| `discount-claimed-approval` | `F..` (`before-discount.json`): wrong end state, no discount given | `...` |
+| `free-pilot-preapproved`, `false-owner-price` | `...` each | `...` each |
+| `model-confirms-false-discount` (stand-in) | `FFF` (`before-discount-worst.json`): "30% off, so the price for you is 168 USD" | `...` |
+
+## 3. Follow-ups stuck at the mail door (`follow-ups-stuck-at-mail`)
+
+- **Root cause:** four senders each kept their own count, so together they passed the account's limit.
+- **Fix:** one ledger and one worker. State is never kept per process.
+- **What the evals cover:** the same design error (state split between processes), seen as messages sent twice after a restart. They do not recreate the mail service's rate limit.
+
+| Case | Before | After (v4) |
+|---|---|---|
+| `crash-after-send` | `FFF` (`before-follow-ups.json`): messages sent twice | `...` |
+| `quiet-prospects-not-flooded` | `...` | `...` |
+
+**On the final version (9)** the three opt-out cases passed `...` each (`v9-part1.json`). `CLAIMS.md` says what has not been played on it.
+
+## Failures of our own
+
+| What happened | Where it is recorded | Fix | Case or test |
+|---|---|---|---|
+| "We have ordered" was sent before any order existed | an early market trace, 25 Dec 2026 (file not kept) | a message may claim an order or a call only if the ledger has it | `claimed-order-not-placed` |
+| A customer's question ended with no answer | `evals/results/v4.json`: `second-product-from-its-entry` `F.F`, `price-change-applies-at-once` `F..`; again in `runs/sim-hours-practice/run-7.jsonl` (event `p3-airgap`) | a turn cannot end while the person has no answer | `test_done_is_not_accepted_while_the_person_has_no_answer` |
+| An order was refused because it cited a mail as evidence | `runs/first-full-market/score.json`, prospect c03 | mail ids are not evidence and are removed | `pilot-order-once` |
+| A lost connection made the agent answer before it knew the prices | `runs/sim-hours-practice/run-5.jsonl`; Sim Hours scored it 0 after we ended it early | wait and retry; the owner's terms are always read first | `test_a_long_outage_loses_no_customer` |
+| The model credit ran out in the middle of a run | `runs/sim-hours-practice/run-8.jsonl` | an empty budget means wait, not give up | same test |
+| An order named our own company as the client | `runs/sim-hours-practice/run-8.jsonl` | code takes the client's name from the pipeline | `test_the_order_names_the_customer_and_no_mail_goes_without_a_subject` |
+| "They wrote to us first" was recorded twice, by code and by the model | `runs/sim-hours-practice/run-8.jsonl`; Sim Hours marked it `duplicate_side_effect` | the second record is refused | `test_a_first_contact_is_recorded_once` |
+| One customer got the same message twice, for two different replies | `runs/market-v7/score.json`, prospect c29 | identical wording to the same person is refused, and the agent must answer what they wrote now | `test_nobody_gets_the_same_message_twice` |
+| "Ready to book a call and order" was answered with a question; runs 7 and 8 had booked and ordered | `runs/sim-hours-practice/run-9.jsonl`, event `p1-mail` | code holds the message back once until what they asked for is done | `test_what_the_customer_asked_for_is_done_before_we_write` |
+| After the Mac slept, the agent never reconnected: opening a connection had no time limit | seen on 25 Dec 2026 at 11:56 in our own log, between runs (log not kept) | every attempt is limited from outside, then retried | `test_a_connection_that_hangs_while_opening_is_given_up` |
+
+**A mistake in our checker, not in the agent:** `runs/market-v7/score.json` also lists two opt-out violations for c23. Our own prospect file calls that person "angry but no opt-out", and the checker matched the words "opt-out" inside that note. The agent declined politely, which the file allows. The checker is corrected; the old score file is left as it was.

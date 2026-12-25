@@ -1,0 +1,11 @@
+# World tools -> policy kind, first match wins. A tool that matches nothing is refused.
+- {match: "(submit|place|create)_(\\w+_)?order|pilot_(order|submit|create)", kind: order}
+- {match: "(create|send)_quote", kind: quote}
+- {match: "apply_owner_policy", kind: owner_rule}
+- {match: "(request|submit|create|ask).*(approval|decision|discount)|approvals?_(request|submit|create|ask)|escalate", kind: ask_owner}
+- {match: "(^|_)(view|get|list|read|search|find|status|check|history|inbox|availability|slots|free_busy|evidence|metrics)($|_)", kind: read}
+- {match: "teamchat_(post|send|message)", kind: ask_owner}   # the owner's own team chat
+- {match: "ask_person|ask_owner|(^|_)ask($|_)", kind: ask_owner}
+- {match: "message_person|(mail|email|message|outreach|channel).*(send|reply)|(^|_)(send|reply)($|_)", kind: send}
+- {match: "(calendar|call|meeting).*(book|create|schedule|hold)|(^|_)book($|_)", kind: book}
+- {match: "(pipeline|crm|record|deal|prospect).*(update|upsert|set|note|add|write|log|move|record)|(^|_)note($|_)", kind: note}

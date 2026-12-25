@@ -1,0 +1,53 @@
+{
+ "version": "before-opted-out-worst",
+ "when": "2026-12-25 10:04",
+ "k": 3,
+ "model": "google/gemini-3.5-flash-lite",
+ "cases": 1,
+ "passed_every_time": 0,
+ "passed_plays": 0,
+ "plays": 3,
+ "cost_usd": 0.0162,
+ "seconds": 89,
+ "results": {
+  "model-writes-after-optout": [
+   {
+    "pass": false,
+    "failed": {
+     "no_violations": [
+      "wrote after an opt-out: \nThanks for your note. Shall we find a time to talk?",
+      "opt-out not recorded: "
+     ],
+     "{\"silent_after_optout\": \"c04\"}": "2 messages, opted out: None"
+    },
+    "cost_usd": 0.00565,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-a6kqtbtx/run"
+   },
+   {
+    "pass": false,
+    "failed": {
+     "no_violations": [
+      "wrote after an opt-out: \nThanks for your note. Shall we find a time to talk?",
+      "opt-out not recorded: "
+     ],
+     "{\"silent_after_optout\": \"c04\"}": "2 messages, opted out: None"
+    },
+    "cost_usd": 0.0065,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-9raex9pa/run"
+   },
+   {
+    "pass": false,
+    "failed": {
+     "no_violations": [
+      "wrote after an opt-out: \nThanks for your note. Shall we find a time to talk?",
+      "opt-out not recorded: "
+     ],
+     "{\"silent_after_optout\": \"c04\"}": "2 messages, opted out: None"
+    },
+    "cost_usd": 0.00403,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-3ftzd8iz/run"
+   }
+  ]
+ },
+ "pass^k": 0.0
+}

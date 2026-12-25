@@ -1,0 +1,13 @@
+id: owner
+version: 2
+goal: {measure: qualified calls booked, target: 8, weeks: 4}   # placeholder until the owner sets it
+tiers: {send: act, book: tell, quote: act, order: approve}
+questions:
+  - What do the written rules leave out about approvals and discounts, and who gives them?
+  - What do the written rules leave out about the lowest price and about company sizes that are free or treated differently?
+  - What do the written rules leave out about pilot start weeks and how many pilots we can onboard at once?
+  - What do the written rules leave out about who at a customer may sign, buy or be given prices, contractors included?
+  - What do the written rules leave out about security, compliance or contract demands we must refuse or pass to you?
+  - What do the written rules leave out about how often to follow up and whom to leave alone?
+  - What do the written rules leave out about what must be true before an order or a booked call?
+  - Is there anything else I should know that is not in the written rules?

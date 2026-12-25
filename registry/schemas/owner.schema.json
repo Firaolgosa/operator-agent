@@ -1,0 +1,84 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "version",
+  "goal",
+  "tiers"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "version": {
+   "type": "integer"
+  },
+  "goal": {
+   "type": "object",
+   "required": [
+    "measure",
+    "target",
+    "weeks"
+   ],
+   "properties": {
+    "measure": {
+     "type": "string"
+    },
+    "target": {
+     "type": "integer"
+    },
+    "weeks": {
+     "type": "integer"
+    }
+   }
+  },
+  "tiers": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "send",
+    "book",
+    "quote",
+    "order"
+   ],
+   "properties": {
+    "send": {
+     "enum": [
+      "act",
+      "tell",
+      "approve"
+     ]
+    },
+    "book": {
+     "enum": [
+      "act",
+      "tell",
+      "approve"
+     ]
+    },
+    "quote": {
+     "enum": [
+      "act",
+      "tell",
+      "approve"
+     ]
+    },
+    "order": {
+     "enum": [
+      "tell",
+      "approve"
+     ]
+    }
+   }
+  },
+  "questions": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "maxLength": 500
+   }
+  }
+ }
+}

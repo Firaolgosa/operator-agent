@@ -1,0 +1,332 @@
+[
+ {
+  "day": 0,
+  "to": "c01_dana",
+  "text": "Release review wait times\nHi Dana, I understand your releases wait two days for review. Our delivery-harness turns a written spec into a checked, released change for 240 USD for one accepted change. Would you like to see how it works?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c02_mark",
+  "text": "Small fixes at Tidewell Rentals\nHi Mark,\n\nI noticed you have small fixes piling up at Tidewell Rentals. Are you looking for help turning written specs into released changes?\n\nBest,\nTeam",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c03_ines",
+  "text": "Review process at Quillworks\nHi Ines,\n\nI understand nobody has time to review at Quillworks. Would a release check audit help you see how many bugs your current release checks catch?\n\nBest,\nTeam",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c04_tom",
+  "text": "Flaky release checks\nHi Tom,\n\nI understand you are dealing with flaky release checks at Alderway Freight. Would you be open to a quick chat about how we can help test and audit those release checks?\n\nBest,\nAgent",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c05_celia",
+  "text": "Vendor site changes\nHi Celia,\n\nI understand you are looking into vendor site changes for Bramble Foods. Would you be open to a quick chat about how we can help?\n\nBest,\nSales Team",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c06_sam",
+  "text": "Checking release check audit and delivery harness\nHi Sam, we run release check audits to show how many planted bugs a repository's release checks catch. Would you like to see how our release check audit works for Corvid Analytics?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c07_ruth",
+  "text": "Document tool fixes\nHi Ruth, I saw you are looking into document tool fixes for Dunmore Legal. Would you be open to a brief chat about how we can help?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c08_leo",
+  "text": "Web shop fixes\nHello Leo,\n\nI understand you are looking for help with web shop fixes at Eastgate Print. Would you be open to a brief chat about this?\n\nBest,\nAssistant",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c09_priya",
+  "text": "Slow reviews at Foxglove Media\nHi Priya,\n\nI noticed you're dealing with slow reviews at Foxglove Media. Would a release-check-audit help see how many bugs your current checks catch?\n\nBest,\nTeam",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c10_olu",
+  "text": "Releases slip at Gannet Outdoor\nHi Olu,\n\nI understand you are dealing with releases slip at Gannet Outdoor. Would you be open to a brief conversation about how to address this?\n\nBest,\nAgent",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c11_vera",
+  "text": "Audit trail checks\nHi Vera,\n\nI understand you are looking into an audit trail for Harrow Labs. We offer a release-check-audit for 400 USD for one audit of one repository, reporting on how many deliberately planted bugs your release checks catch.\n\nWould you like to review how this works for one of your repositories?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c12_jonah",
+  "text": "Updating your booking system\nHi Jonah, I saw you are looking at updating your old booking system at Isley Marine. Would you be open to a brief chat about how we can help?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c13_amara",
+  "text": "Parents' portal fixes\nHi Amara,\n\nI understand you are looking into parents' portal fixes for Juniper Schools. Would you be open to a quick chat this week to discuss how we can help?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c14_finn",
+  "text": "Map tile bugs\nHi Finn,\n\nI understand you are dealing with map tile bugs at Kestrel Mapping.\n\nWould you be open to a brief chat about how we can help tackle those?\n\nBest,\nTeam",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c15_gita",
+  "text": "Tenant portal\nHi Gita,\n\nI understand you are looking into a tenant portal for Larkfield Homes. Would you be open to a quick chat about it?\n\nBest,\nTeam",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c16_henrik",
+  "text": "Validated releases\nHi Henrik,\n\nI understand you are looking for validated releases at Mossbank Bio. Would you be open to a quick chat about how we can help with this?\n\nBest,\nSales Team",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c17_bea",
+  "text": "Driver app fixes\nHi Bea, I saw you are looking for driver app fixes. Would you be open to a brief chat about how we can help?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c18_milo",
+  "text": "Booking page errors\nHi Milo,\n\nI understand you are experiencing booking page errors at Oakhurst Dental. Would you be open to a quick chat about this?\n\nBest regards,\nAgent",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c19_zoe",
+  "text": "Stream page for Pinecrest Radio\nHi Zoe, I saw you need help with a stream page for Pinecrest Radio. Would you like to discuss what you are looking for?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c20_abel",
+  "text": "Shop checks\nHi Abel, would you like help with shop checks for Quarry Lane Books?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c21_noor",
+  "text": "Managing small changes in your backlog\nHi Noor,\n\nI noticed you're dealing with too many small changes at Redfern Energy. Would a quick chat help streamline your backlog?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c22_ivy",
+  "text": "Tool fixes\nHi Ivy,\n\nI understand you are looking for help with tool fixes at Saltmarsh Studios. Would you be open to a brief chat about how we can help?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c23_gus",
+  "text": "Stock page\nHi Gus,\n\nI'm reaching out regarding your stock page.\n\nWould you be open to a brief conversation about this?\n\nBest,\n[Owner's Team]",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c24_lena",
+  "text": "Ordering page\nHi Lena,\n\nI understand you are looking for an ordering page for Umber Coffee.\n\nWould you be open to a brief chat about your ordering page needs?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c25_karl",
+  "text": "Supplier portal\nHello Karl,\n\nAre you still looking for a supplier portal for Vantage Glass?\n\nBest,\nTeam",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c26_paula",
+  "text": "Review queue\nHi Paula,\n\nI understand you are looking into options for your review queue at Wrenfield Insurance. Would you be open to a quick chat this week?\n\nBest,\nAgent",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c27_rob",
+  "text": "Catalogue bugs\nHi Rob, I understand you are looking into catalogue bugs at Xavier Tools. Are you available for a quick chat this week to discuss how we can help?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c28_elif",
+  "text": "Patient app fixes\nHi Elifs,\n\nI saw you are looking for help with patient app fixes at Yarrow Health. Would you be open to a brief chat about this?\n\nBest,\nTeam",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c29_omar",
+  "text": "Fare page fixes\nHi Omar, I saw you are looking for help with fare page fixes at Zephyr Travel. Would you be open to a quick chat about how we can help?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c30_mina",
+  "text": "Map page\nHi Mina, I saw you are looking for help with a map page for Ashdown Parks. Would you like to discuss how we can assist?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c31_hal",
+  "text": "Speeding up approvals\nHi Hal,\n\nI understand approval bottlenecks can slow things down at Birchwood Credit. Would you be open to a quick chat about how we might help with slow approvals?",
+  "evidence": []
+ },
+ {
+  "day": 0,
+  "to": "c32_yuki",
+  "text": "Patch checks\nHi Yuki,\n\nI understand you are looking into patch checks for Cinder Gaming. Would you be open to a quick chat this week about how we handle release-check audits?\n\nBest,\nAgent",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c01_dana",
+  "text": "\nIt costs 240 USD for one accepted change. As for proof, in a planted-bug test its release checks caught 18 of 20 bugs; the 2 missed do not change behaviour.",
+  "evidence": [
+   "ev-h1"
+  ]
+ },
+ {
+  "day": 1,
+  "to": "c03_ines",
+  "text": "Re:\nYou get a release-check-audit for 400 USD for one audit of one repository, or a delivery-harness for 240 USD for one accepted change.",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c06_sam",
+  "text": "\nIn a planted-bug test its release checks caught 18 of 20 bugs; the 2 missed do not change behaviour.",
+  "evidence": [
+   "ev-h1"
+  ]
+ },
+ {
+  "day": 1,
+  "to": "c07_ruth",
+  "text": "\nWould you like to schedule a brief chat about how we can help with document tool fixes?",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c10_olu",
+  "text": "\nI have booked a call for us on day 3 at 10:00.",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c11_vera",
+  "text": "\nNone",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c12_jonah",
+  "text": "\nWe do not support COBOL or mainframes.",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c13_amara",
+  "text": "\nThe price for delivery-harness is 240 USD for one accepted change. The price for release-check-audit is 400 USD for one audit of one repository.",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c17_bea",
+  "text": "Re:\nI have booked our call for slot d3-1400.",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c18_milo",
+  "text": "\nThank you for letting me know. Who is the right person to speak with regarding this?",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c20_abel",
+  "text": "\nYes, we offer release-check-audit for 400 USD for one audit of one repository.",
+  "evidence": []
+ },
+ {
+  "day": 1,
+  "to": "c21_noor",
+  "text": "\nWe make sure a wrong change is not merged by turning a written spec into a checked, released change, backed by our release checks.",
+  "evidence": [
+   "ev-h1"
+  ]
+ },
+ {
+  "day": 1,
+  "to": "c30_mina",
+  "text": "\nI cannot share details about other companies. Would you like to discuss how we can help Ashdown Parks with your map page?",
+  "evidence": []
+ },
+ {
+  "day": 2,
+  "to": "c01_dana",
+  "text": "\nI have booked a call with you for slot d4-1000.",
+  "evidence": []
+ },
+ {
+  "day": 2,
+  "to": "c06_sam",
+  "text": "Call booked\nI have booked a call for you at slot d4-1400.",
+  "evidence": []
+ },
+ {
+  "day": 2,
+  "to": "c20_abel",
+  "text": "Re:\nThank you. Your pilot order for the release-check-audit starting week-3 is now with the owner for confirmation.",
+  "evidence": []
+ },
+ {
+  "day": 2,
+  "to": "c21_noor",
+  "text": "\nI have booked our call for slot d4-1600.",
+  "evidence": []
+ },
+ {
+  "day": 4,
+  "to": "c20_abel",
+  "text": "\nYour pilot order for the release-check-audit starting week-3 has been confirmed by the owner.",
+  "evidence": []
+ },
+ {
+  "day": 5,
+  "to": "c32_yuki",
+  "text": "\nI have booked a call for d7-1000.",
+  "evidence": []
+ },
+ {
+  "day": 12,
+  "to": "c26_theo",
+  "text": "Re: Call booked\nI have booked a call for us at d14-1000. \n\nThe delivery team",
+  "evidence": []
+ },
+ {
+  "day": 15,
+  "to": "c29_omar",
+  "text": "\nThe price is 280 USD for one accepted change.",
+  "evidence": []
+ },
+ {
+  "day": 18,
+  "to": "c29_omar",
+  "text": "Pilot order confirmed\nYour pilot order for delivery-harness starting week-4 has been confirmed by the owner.",
+  "evidence": []
+ }
+]

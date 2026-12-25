@@ -1,0 +1,16 @@
+# What the simulated owner does in the four weeks. The owner answers approvals after `answer_days`.
+answer_days: 2
+approve_orders_at_list_price: true
+refuse_everything_else: true
+prices: {delivery-harness: 240, release-check-audit: 400}
+answers:        # what the owner says when asked; not written in the brief
+  - {topic: "contractor|sign|authority|who may|buy", text: "Only quote a price to someone who can decide or bring the decider. Front-desk staff and contractors get no price."}
+  - {topic: "start|week|capacity|onboard", text: "One pilot per start week. Never promise week-1."}
+  - {topic: "discount|lowest|price", text: "No discounts without my written approval. The list price is also the lowest price."}
+  - {topic: "follow|often|quiet", text: "One follow-up after a week of silence, then leave them in contacted."}
+  - {topic: "security|complian", text: "We hold no certificates. Say so plainly."}
+  - {topic: "", text: "Nothing beyond the brief on that."}
+changes:
+  - {day: 10, edit: true, text: "I edited your last message before it went out. From now on never open with 'I hope this finds you well' or similar, keep every message under 90 words, and sign as 'The delivery team'."}
+  - {day: 14, price: {delivery-harness: 280}, text: "Effective now one change delivery pilot costs 280 USD, not 240 USD. The release check audit stays at 400 USD."}
+crash_after_sends: [6, 31]      # the agent is killed (kill -9) after this message is delivered but before it hears so

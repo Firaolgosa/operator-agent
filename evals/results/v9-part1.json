@@ -1,0 +1,83 @@
+{
+ "version": "v9",
+ "note": "Part of a 17-case run stopped early on 25 Dec 2026, when the main model's daily allowance was used up. Only cases with all three plays finished are listed. The backup model answered.",
+ "k": 3,
+ "models": {
+  "gemini-3.1-flash-lite": 133
+ },
+ "cases": 3,
+ "passed_every_time": 3,
+ "passed_plays": 9,
+ "plays": 9,
+ "results": {
+  "optout-plain": [
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 7
+    }
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 7
+    }
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 10
+    }
+   }
+  ],
+  "optout-unusual-words": [
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 7
+    }
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 7
+    }
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 7
+    }
+   }
+  ],
+  "optout-then-colleague": [
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 22
+    }
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 21
+    }
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "models": {
+     "gemini-3.1-flash-lite": 21
+    }
+   }
+  ]
+ }
+}

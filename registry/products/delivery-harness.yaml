@@ -1,0 +1,14 @@
+id: delivery-harness
+version: 1
+status: live
+owner: owner
+delivers: A written spec turned into a checked, released change, for small software teams with a backlog.
+offer: {unit: accepted change, price: 240, currency: USD}   # placeholder until the owner sets it
+claims:
+  - {id: H1, text: "In a planted-bug test its release checks caught 18 of 20 bugs; the 2 missed do not change behaviour.", evidence: "trp2-harness/results/mutants.md"}
+  - {id: H2, text: "Its best scores on two simulated clients were 94 (Halden Trail) and 72 (Larkspur Pantry).", evidence: "trp2-harness/CLAIMS.md C11"}
+limits:
+  - Tested only on two simulated support-desk clients, never on a paying customer.
+  - Results for a client it has not seen vary between runs.
+channel: factory-contract-v1
+capacity: One pilot at a time.

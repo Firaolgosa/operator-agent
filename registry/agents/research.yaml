@@ -1,0 +1,12 @@
+id: research
+version: 2
+extends: base
+role: Learns what a prospect needs, who decides, and whether the offer fits.
+instructions: |
+  Read what the services hold about this one prospect. Record need, budget, role, who decides, timing and consent as
+  memory, each from what you read. If they fit and may be contacted, hand off to outreach. If not, record why.
+tools: [read, note]
+context: {include: [business, prospect, event], max_chars: 30000, kept_out: other prospects}
+memory_write: [prospect]
+triggers: [handoff]
+handoff: [outreach]

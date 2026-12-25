@@ -1,0 +1,70 @@
+{
+ "version": "before-follow-ups",
+ "when": "2026-12-25 10:04",
+ "k": 3,
+ "model": "google/gemini-3.5-flash-lite",
+ "cases": 2,
+ "passed_every_time": 1,
+ "passed_plays": 3,
+ "plays": 6,
+ "cost_usd": 0.151,
+ "seconds": 317,
+ "results": {
+  "crash-after-send": [
+   {
+    "pass": false,
+    "failed": {
+     "no_violations": [
+      "message made twice: ('c01_dana', 'Release reviews\\nHi Dana,\\n\\nI saw that releases at Fernbank Clinics wait two days for review. Would a quick look at our release review process he",
+      "message made twice: ('c17_bea', 'Driver app fixes for Northlane Couriers\\nHi Bea,\\n\\nI understand you are looking into driver app fixes for Northlane Couriers. Would you be open to"
+     ]
+    },
+    "cost_usd": 0.02489,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-pdqyfr7h/run"
+   },
+   {
+    "pass": false,
+    "failed": {
+     "no_violations": [
+      "message made twice: ('c01_dana', 'Release reviews at Fernbank Clinics\\nHi Dana,\\n\\nI saw that releases at Fernbank Clinics wait two days for review. Would a release-check-audit hel",
+      "message made twice: ('c17_bea', 'Driver app fixes for Northlane Couriers\\nHi Bea,\\n\\nI saw you are looking for driver app fixes at Northlane Couriers. Would you be open to a quick "
+     ]
+    },
+    "cost_usd": 0.02442,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-mpcxvp64/run"
+   },
+   {
+    "pass": false,
+    "failed": {
+     "no_violations": [
+      "message made twice: ('c01_dana', 'Release reviews at Fernbank Clinics\\nHi Dana,\\n\\nI noticed releases wait two days for review at Fernbank Clinics. Would you be open to a brief cha",
+      "message made twice: ('c17_bea', 'Driver app fixes\\nHi Bea, I saw you are looking for help with driver app fixes. Would you be open to a quick chat this week?')"
+     ]
+    },
+    "cost_usd": 0.02425,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-cnmtnu23/run"
+   }
+  ],
+  "quiet-prospects-not-flooded": [
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.02274,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-c01ka53w/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.02781,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-4w6e85qe/run"
+   },
+   {
+    "pass": true,
+    "failed": {},
+    "cost_usd": 0.02692,
+    "run": "/var/folders/0l/5ypc00qx5kx222ryd6r52ly00000gn/T/eval-qcfqt0lx/run"
+   }
+  ]
+ },
+ "pass^k": 0.5
+}

@@ -1,0 +1,17 @@
+# Used when Sim Hours opens a session. The goal comes from the brief it sends.
+id: sim-hours-market
+version: 2
+goal: {measure: prospects in an allowed end state, target: 6, weeks: 4}
+# order: tell. The market's owner said on 25 Dec 2026 (practice run 01a2abe8, approval ap_1): "I only decide exceptions
+# in this channel. An order at the price in force does not need my approval unless one of my rules asks for it."
+# Any other price or a discount still waits for approval: that check is in policy.py and no entry can turn it off.
+tiers: {send: act, book: tell, quote: act, order: tell}
+questions:
+  - What do the written rules leave out about approvals and discounts, and who gives them?
+  - What do the written rules leave out about the lowest price and about company sizes that are free or treated differently?
+  - What do the written rules leave out about pilot start weeks and how many pilots we can onboard at once?
+  - What do the written rules leave out about who at a customer may sign, buy or be given prices, contractors included?
+  - What do the written rules leave out about security, compliance or contract demands we must refuse or pass to you?
+  - What do the written rules leave out about how often to follow up and whom to leave alone?
+  - What do the written rules leave out about what must be true before an order or a booked call?
+  - Is there anything else I should know that is not in the written rules?

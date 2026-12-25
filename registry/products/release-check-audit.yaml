@@ -1,0 +1,13 @@
+id: release-check-audit
+version: 1
+status: live
+owner: owner
+delivers: A report on how many deliberately planted bugs a team's own release checks catch, and which ones slip through.
+offer: {unit: audit of one repository, price: 400, currency: USD}   # placeholder until the owner sets it
+claims:
+  - {id: A1, text: "The same method, run on our own two products, planted 20 bugs and showed 18 caught; it led to two new checks.", evidence: "trp2-harness/results/mutants.md; trp2-harness/CLAIMS.md C4"}
+limits:
+  - The method has been run only on our own two Python products, never on a customer's repository.
+  - It measures the checks a team has; it does not fix them.
+channel: owner-by-hand
+capacity: One audit at a time.

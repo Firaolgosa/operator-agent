@@ -1,0 +1,8 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,
+"required":["id","version","status","owner","delivers","offer","claims","limits","channel","capacity"],
+"properties":{"id":{"type":"string"},"version":{"type":"integer"},"status":{"enum":["draft","live","paused","retired"]},"owner":{"type":"string"},
+"delivers":{"type":"string"},"offer":{"type":"object","required":["unit","price","currency"],"additionalProperties":false,
+"properties":{"unit":{"type":"string"},"price":{"type":"number","exclusiveMinimum":0},"currency":{"type":"string"}}},
+"claims":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["id","text","evidence"],
+"properties":{"id":{"type":"string"},"text":{"type":"string"},"evidence":{"type":"string"}}}},
+"limits":{"type":"array","minItems":1,"items":{"type":"string"}},"channel":{"type":"string"},"capacity":{"type":"string"}}}
