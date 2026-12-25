@@ -113,7 +113,9 @@ class Operator:
                 self.trace({"session": row["session"], "event": "restart", "open_events": len(self.store.open_events(row["session"]))})
                 self._later(self._work(row["session"]))
 
-    async def deliver(self, a):
+    async def deliver(self, a, wait_s=None):
+        """wait_s: how long the caller will still listen, when it says so."""
+        began, limit = time.time(), float(os.environ.get("DELIVER_WAIT_S", "80"))
         s = self.sid(a)
         ev = a.get("event") if isinstance(a.get("event"), dict) else a
         eid = str(first(ev, "event_id", "id", "request_id", "message_id") or first(a, "event_id", "request_id") or digest(ev))
@@ -126,7 +128,7 @@ class Operator:
         if not self.store.receive(s, eid, scrub(ev)):
             return {"event_id": eid, "status": "deferred"}      # the first copy is still being worked
         self._note_opt_out(s, eid, ev)              # before anything already queued can write to them
-        t, end = self._later(self._work(s)), time.time() + float(os.environ.get("DELIVER_WAIT_S", "80"))
+        t, end = self._later(self._work(s)), began + (limit if wait_s is None else max(0, min(limit, wait_s)))
         still = lambda: eid in [e["event_id"] for e in self.store.open_events(s)]
         while still() and not t.done() and time.time() < end:
             await asyncio.sleep(0.05)

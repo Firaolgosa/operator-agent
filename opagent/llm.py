@@ -9,6 +9,8 @@ PRICES = {"3.5-flash-lite": (.30, 2.50), "gpt-4.1-mini": (.40, 1.60), "gpt-4o-mi
 
 
 _clients = {}
+_resting = {}                # model -> when to ask it again, after it said its daily allowance is used up
+REST_S = 1800
 
 
 @asynccontextmanager
@@ -44,7 +46,9 @@ async def chat_json(system, user, budget_s=60):
     models = [m for m in (os.environ.get("LLM_MODEL"), os.environ.get("LLM_FALLBACK_MODEL")) if m]
     if not (base and key and models):
         raise RuntimeError("model settings are missing in .env")
-    end, i, tries, last = time.time() + budget_s, 0, 0, ""
+    rested = [m for m in models if _resting.get(m, 0) <= time.time()]
+    end, i, tries, last = time.time() + budget_s, 0, 0, "" if not rested or rested == models else "daily limit"
+    models = rested or models
     async with _shared() as c:
         while time.time() < end:
             end += await _pace()                    # waiting for our turn is not the service being slow
@@ -68,7 +72,10 @@ async def chat_json(system, user, budget_s=60):
             except (httpx.HTTPError, ValueError, KeyError, AttributeError, TypeError) as e:
                 last = type(e).__name__ + (f" {e.response.status_code}" if isinstance(e, httpx.HTTPStatusError) else "")
                 tries += 1
+                if isinstance(e, httpx.HTTPStatusError) and e.response.status_code == 429 and "PerDay" in e.response.text:
+                    _resting[model] = time.time() + REST_S
                 i += not isinstance(e, httpx.TransportError)      # a lost connection is not the model's fault: ask the same one again
                 wait = e.response.headers.get("retry-after", "") if isinstance(e, httpx.HTTPStatusError) else ""
-                await asyncio.sleep(min(int(wait) if wait.isdigit() else 2 ** tries, 15))
+                if isinstance(e, httpx.TransportError) or i % len(models) == 0:      # another model is still untried: ask it now
+                    await asyncio.sleep(min(int(wait) if wait.isdigit() else 2 ** tries, 15))
     raise RuntimeError(f"no usable model answer: {last}")

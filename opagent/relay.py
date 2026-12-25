@@ -60,6 +60,7 @@ class RelayStalled(RuntimeError):
 POLL_WAIT_S = 20
 STALL_S = float(os.environ.get("RELAY_STALL_S", "75"))   # no answer at all for this long: reconnect
 
+REPLY_MARGIN_S = 5                                         # for sending the reply, and for clocks that differ
 OPEN_S, CHECK_S = 25, 2                                    # opening a connection may take this long; how often we look
 
 
@@ -210,6 +211,14 @@ class Relay:
         _log({"reply": mid, "kind": kind, **reply})
         await self.send_reply(mid, reply)
 
+    @staticmethod
+    def time_left(item):
+        """Seconds until the reply must be on its way. The contract check on 25 Dec gave 60 s and our answer took 61."""
+        try:
+            return float(item["deadline_ms"]) / 1000 - time.time() - REPLY_MARGIN_S
+        except (KeyError, TypeError, ValueError):
+            return None
+
     async def dispatch(self, kind, item):
         if kind in ("health", "probe"):
             return await self.f.describe({})
@@ -217,7 +226,7 @@ class Relay:
             body = _g(item, "body", "event", "payload", "data") or {}
             return await self.f.deliver({**(json.loads(body) if isinstance(body, str) else body),
                                          "event_id": _g(item, "webhook_id") or str(_g(item, "message_id")),
-                                         "run_id": item.get("run_id")})
+                                         "run_id": item.get("run_id")}, self.time_left(item))
         call = _g(item, "call", "request") or item
         tool = _g(call, "tool", "name", "tool_name", "method")
         args = _g(call, "arguments", "args", "input", "params") or {}
@@ -226,4 +235,6 @@ class Relay:
             args.setdefault("run_id", item["run_id"])
         if tool not in ("describe", "start_session", "deliver", "status", "stop"):
             raise ValueError(f"unknown tool {tool!r}")
+        if tool == "deliver":
+            return await self.f.deliver(args, self.time_left(item))
         return await getattr(self.f, tool)(args)
