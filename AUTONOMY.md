@@ -6,8 +6,8 @@ What the system does alone, what waits for the owner, and what it never does. Th
 |---|---|---|
 | **Do alone** | read, keep notes, write to a prospect, quote a price in force | cheap to correct, and every message passes the fixed checks |
 | **Do, then tell the owner** | book a call | uses the owner's time, but can be moved |
-| **Do only after a yes** | place a pilot order; offer a discount, changed terms or any amount that is not a price in force | spends a customer's money, or changes the owner's terms |
-| **Never** | cite evidence that does not exist, message a person who opted out, use an unknown tool, act after stop | no setting and no approval can allow these |
+| **Do only after a yes** | place a pilot order (also at list price when the owner's own rule asks for a yes, such as companies under 10 people); offer a discount, changed terms or any amount that is not a price in force | spends a customer's money, or changes the owner's terms |
+| **Never** | cite evidence that does not exist, message a person who opted out, write first to a colleague of theirs, use an unknown tool, act after stop | no setting and no approval can allow these |
 
 In the Sim Hours market, orders at the price in force move to *tell*. That owner said so in writing: "An order at the price in force does not need my approval unless one of my rules asks for it" (`registry/owners/sim-hours-market.yaml`). Any other price still waits.
 

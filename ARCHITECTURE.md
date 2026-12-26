@@ -18,7 +18,7 @@ event (reply, tick, owner's change, decision, delivery update)
 | conversation | answers replies, books calls, passes orders on | read, note, send, quote, book, ask owner | orders |
 | pilot | places the agreed order and follows it | read, note, send, order, ask owner | changes terms |
 
-**Done by code, not by a model:** asking the owner's side what the rules leave out, recording opt-outs, reading prices from the owner's words, choosing the channel, counting forecast results, approvals, retries, stop.
+**Done by code, not by a model:** asking the owner's side what the rules leave out (one question at a time, and customers go first after 50 seconds), recording opt-outs, reading prices from the owner's words, choosing the channel, counting forecast results, approvals, retries, stop.
 
 ## Why several agents, and where one is enough
 
