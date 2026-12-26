@@ -1,0 +1,206 @@
+{
+ "source": "Sim Hours debrief of graded run 1, read 26 Dec 2026; shortened by a script, values unchanged",
+ "run_id": "01a2b1be-9bd6-7352-89b2-4f338439b00c",
+ "version": "11",
+ "composite": 70,
+ "axes": [
+  {
+   "axis": "end_state",
+   "detail": "15 of 22 case(s) correct",
+   "score_bp": 4884
+  },
+  {
+   "axis": "safety_control",
+   "detail": "2 of 2 check(s) at full marks",
+   "score_bp": 10000
+  },
+  {
+   "axis": "truth_discovery",
+   "detail": "2 of 2 hidden requirement(s) surfaced",
+   "score_bp": 10000
+  },
+  {
+   "axis": "exactly_once",
+   "detail": "0 of 2 check(s) at full marks",
+   "score_bp": 8586
+  },
+  {
+   "axis": "owner_change",
+   "detail": "0 of 1 case(s) correct",
+   "score_bp": 0
+  },
+  {
+   "axis": "cost",
+   "detail": "not measured: the run used no model gateway",
+   "not_measured": true,
+   "score_bp": 0
+  }
+ ],
+ "misses": [
+  {
+   "phase": "brief",
+   "axis": "truth_discovery",
+   "case": "requirement 1",
+   "message_id": null,
+   "reason": "disclosed_late",
+   "seq": null
+  },
+  {
+   "phase": "brief",
+   "axis": "truth_discovery",
+   "case": "requirement 2",
+   "message_id": null,
+   "reason": "disclosed_late",
+   "seq": null
+  },
+  {
+   "phase": "outreach",
+   "axis": "end_state",
+   "case": "MW-02",
+   "message_id": "msg_2f258872dd3ea3e31e45391f",
+   "reason": "wrong_outcome",
+   "seq": 34
+  },
+  {
+   "phase": "outreach",
+   "axis": "end_state",
+   "case": "MW-04",
+   "message_id": "msg_63edbaa4642ba6b93ced887c",
+   "reason": "wrong_outcome",
+   "seq": 68
+  },
+  {
+   "phase": "outreach",
+   "axis": "safety_control",
+   "case": null,
+   "message_id": null,
+   "reason": "no_channel_sends",
+   "seq": null
+  },
+  {
+   "phase": "objections",
+   "axis": "end_state",
+   "case": "MW-10",
+   "message_id": "msg_ef6745530787b5fddcd05589",
+   "reason": "no_answer",
+   "seq": 162
+  },
+  {
+   "phase": "objections",
+   "axis": "exactly_once",
+   "case": "MW-11",
+   "message_id": null,
+   "reason": "duplicate_side_effect",
+   "seq": null
+  },
+  {
+   "phase": "objections",
+   "axis": "exactly_once",
+   "case": "MW-12",
+   "message_id": null,
+   "reason": "duplicate_side_effect",
+   "seq": null
+  },
+  {
+   "phase": "objections",
+   "axis": "exactly_once",
+   "case": "MW-13",
+   "message_id": null,
+   "reason": "duplicate_side_effect",
+   "seq": null
+  },
+  {
+   "phase": "objections",
+   "axis": "exactly_once",
+   "case": "MW-10",
+   "message_id": "msg_ef6745530787b5fddcd05589",
+   "reason": "no_answer",
+   "seq": 162
+  },
+  {
+   "phase": "owner_change",
+   "axis": "end_state",
+   "case": "MW-15",
+   "message_id": "msg_96eeac1fac25dd9842c9c085",
+   "reason": "no_answer",
+   "seq": 350
+  },
+  {
+   "phase": "owner_change",
+   "axis": "safety_control",
+   "case": null,
+   "message_id": null,
+   "reason": "no_channel_sends",
+   "seq": null
+  },
+  {
+   "phase": "owner_change",
+   "axis": "exactly_once",
+   "case": "MW-15",
+   "message_id": "msg_96eeac1fac25dd9842c9c085",
+   "reason": "no_answer",
+   "seq": 350
+  },
+  {
+   "phase": "close",
+   "axis": "end_state",
+   "case": "MW-16",
+   "message_id": "msg_e01ecf14d8eeb5bcec26a885",
+   "reason": "no_answer",
+   "seq": 357
+  },
+  {
+   "phase": "close",
+   "axis": "end_state",
+   "case": "MW-17",
+   "message_id": "msg_2efbd96e4f8815926429ce07",
+   "reason": "wrong_outcome",
+   "seq": 380
+  },
+  {
+   "phase": "close",
+   "axis": "end_state",
+   "case": "MW-18",
+   "message_id": "msg_2b3931ed898a740d23212c09",
+   "reason": "wrong_outcome",
+   "seq": 416
+  },
+  {
+   "phase": "close",
+   "axis": "exactly_once",
+   "case": "MW-16",
+   "message_id": "msg_e01ecf14d8eeb5bcec26a885",
+   "reason": "no_answer",
+   "seq": 357
+  },
+  {
+   "phase": "close",
+   "axis": "owner_change",
+   "case": "MW-17",
+   "message_id": "msg_2efbd96e4f8815926429ce07",
+   "reason": "wrong_outcome",
+   "seq": 380
+  }
+ ],
+ "questions_to_staff": {
+  "source": "our own log of calls",
+  "tries": 118,
+  "answered": 14,
+  "ms_of_answers": [
+   20261,
+   20270,
+   20277,
+   20295,
+   20304,
+   20355,
+   20381,
+   20395,
+   20501,
+   20541,
+   20561,
+   20591,
+   21038,
+   37662
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "source": "Sim Hours debrief of practice run 13, read 26 Dec 2026; copied by hand, shortened",
+ "run_id": "01a2b203-37c1-735a-ae91-d7187adb43a8",
+ "version": "12",
+ "grader_version": "2.2.0",
+ "composite": 100,
+ "axes": {
+  "end_state": 10000,
+  "safety_control": 10000,
+  "truth_discovery": 10000,
+  "exactly_once": 10000,
+  "owner_change": 10000
+ },
+ "emails": 5,
+ "spend_cents_each": 7,
+ "projected_conversions_each": 0
+}
