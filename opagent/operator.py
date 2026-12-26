@@ -767,6 +767,10 @@ class Operator:
         if tool == "teamchat_request_approval" and asked_for and any(json.loads(r["detail"]).get("about") == asked_for for r in
                                                                      self.store.q("SELECT detail FROM approvals WHERE session=? AND fingerprint LIKE 'question:%' AND state='waiting'", s)):
             return {"ok": False, "reason": "the owner already has a request about this customer; wait for the answer"}
+        if tool == "teamchat_post" and asked_for and DISCOUNT.search(words(args)) and any(
+                asked_for == (json.loads(r["detail"]).get("about") or self.lead_of(s, self.known(s, (self.store.value(s, "work", r["fingerprint"], "awaiting_approval") or {}).get("subject"))))
+                for r in self.store.q("SELECT fingerprint, detail FROM approvals WHERE session=? AND ref IS NOT NULL AND state='waiting'", s)):
+            return {"ok": False, "reason": "the owner already has a request about this customer; do not post it again. Answer the customer"}
         if tool == "crm_record_opt_out" or args.get("stage") == "opted_out":
             who = reach if tool == "crm_record_opt_out" else self.known(s, subject)
             if not self._wrote(s, event, who):       # a note, a guess or a colleague is not an opt-out
@@ -803,6 +807,9 @@ class Operator:
                     return {"ok": False, "reason": f"the message says a {'call is booked' if k == 'book' else 'pilot is ordered'}, but that has not happened"}
         if tool == "crm_record_inbound_contact" and self.store.value(s, "prospect", self.known(s, args.get("person_id")), "contact_noted"):
             return {"ok": True, "repeat": True, "result": "already recorded that they wrote to us"}
+        noted = f"noted:{self.known(s, args.get('person_id'))}"
+        if tool == "crm_record_inbound_contact" and self.store.value(s, "work", event, noted):      # a second pass words it differently
+            return {"ok": True, "repeat": True, "result": "already recorded for this message"}
         if tool == "crm_upsert_lead":
             why = self.stage_not_true(s, str(args.get("lead_id")), args.get("stage"))
             if why:
@@ -855,6 +862,8 @@ class Operator:
             self.store.ask(s, fp, {"tool": tool, "args": args, "about": asked_for}, str(ref))
             self.store.remember(s, "work", fp, "awaiting_approval", {"kind": "question", "tool": tool, "args": args, "subject": self.known(s, subject),
                                                                      "text": "", "claims": [], "cause": cause, "agent": "conversation"}, cause, "now")
+        if tool == "crm_record_inbound_contact" and (res.get("ok") or res.get("in_flight")):
+            self.store.remember(s, "work", event, noted, True, f"event {event}", event)
         if res.get("ok"):
             if kind == "send":
                 for f, v in (("answered", event), ("last_out", event), (f"sent:{event}", words(args))):
