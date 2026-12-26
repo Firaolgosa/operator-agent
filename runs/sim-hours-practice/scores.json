@@ -1,6 +1,6 @@
 {
- "source": "Sim Hours, list of practice runs, read 25 Dec 2026",
- "note": "Runs 1, 2, 4 and 5 were ended early by us. Runs 7 to 10 used versions 5, 6, 8 and 10. Only the backup model answered run 10.",
+ "source": "Sim Hours, list of practice runs, read 25 and 26 Dec 2026",
+ "note": "Runs 1, 2, 4 and 5 were ended early by us. Runs 7 to 12 used versions 5, 6, 8, 10, 10 and 11. Only the backup model answered run 10.",
  "scores": {
   "1": 0,
   "2": 16,
@@ -11,6 +11,8 @@
   "7": 88,
   "8": 81,
   "9": 85,
-  "10": 93
+  "10": 93,
+  "11": 93,
+  "12": 93
  }
 }
