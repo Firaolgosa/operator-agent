@@ -53,6 +53,10 @@ class Gateway:
         try:
             out = await self._try(session, tool, args, key)
         except Uncertain as e:
+            if tool == "ask_person":                # a lost question changes nothing: never repeat it behind everyone's back
+                self.store.settle(key, "failed", str(e))
+                self.trace({**row, "outcome": "failed", "error": str(e)})
+                return {"ok": False, "reason": str(e)}
             self.trace({**row, "outcome": "in flight", "error": str(e)})
             return {"ok": False, "in_flight": True, "reason": str(e)}
         except Exception as e:
@@ -65,7 +69,7 @@ class Gateway:
 
     async def _try(self, session, tool, args, key):
         last = None
-        for _ in range(self.attempts):
+        for _ in range(1 if tool == "ask_person" else self.attempts):
             if self.store.stopped(session):
                 raise Uncertain("stopped by the owner")
             try:
