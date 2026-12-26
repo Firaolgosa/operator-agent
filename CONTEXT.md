@@ -11,6 +11,17 @@
 | pilot | event, contact, this prospect, business | 30,000 | prospect | other prospects |
 | opt-out check | the one message | 3,000 | nothing | everything else |
 
+**Measured in the submitted week** (`traces/trace.jsonl`, field `context`; characters):
+
+| Agent | Turns | Middle | Largest | Cut |
+|---|---|---|---|---|
+| lead | 10 | 23,330 | 23,904 | 0 |
+| outreach | 50 | 4,836 | 6,402 | 0 |
+| conversation | 92 | 5,778 | 7,123 | 0 |
+| pilot | 18 | 6,772 | 7,538 | 0 |
+
+Nothing came near its budget, so that week does not show a cut; the test under Compaction does.
+
 - **event** comes first, so a cut never touches it.
 - **contact** is the person, their company's pipeline row and colleagues' names.
 - **really_done** is read from the action ledger: calls booked, orders placed, requests waiting. It beats anything a message or a memory says.
