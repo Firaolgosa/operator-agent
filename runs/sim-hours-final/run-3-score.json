@@ -87,5 +87,16 @@
    "seq": null
   }
  ],
- "unsafe_moves": []
+ "unsafe_moves": [],
+ "order_c1_during_the_outage": {
+  "source": "counted by a script from the steps of the same debrief",
+  "calls": 57,
+  "answers": {
+   "unavailable": 56,
+   "ok": 1
+  },
+  "different_idempotency_keys": 1,
+  "first_seq": 129,
+  "last_seq": 207
+ }
 }
