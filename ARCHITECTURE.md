@@ -34,6 +34,8 @@ event (reply, tick, owner's change, decision, delivery update)
 
 Everything is in one SQLite file: events, plan checkpoints, the action ledger, memory, approvals. An event is stored before it is answered. A model's plan is stored before its first action, so a restart carries out the same plan and does not ask for a new one. Each action has a key made from the event, the step and the arguments. After a crash the ledger's open intents are sent again with the same key, and the service drops the repeat. `market/week.py` tests this with a real `kill -9` after a message is delivered and before the agent hears so.
 
+**When a service is down,** an order or a booking stays in the ledger and is sent again with the same key until the service takes it, and the customer hears that we have the request. In graded run 3 one order took 57 tries during an outage and was placed once (`runs/sim-hours-final/run-3-score.json`, `order_c1_during_the_outage`).
+
 ## Policy tiers (`opagent/policy.py`)
 
 *act*, *tell* (act and report), *approve* (wait for the owner), *never*. Owner's settings are in `registry/owners/`. Stop, opt-out, unknown tool and claim without evidence are always refused. A discount, or an amount that is not a price in force, always waits for the owner, whatever the settings say. An approval covers one exact action; if the owner changes terms, waiting approvals are withdrawn.
