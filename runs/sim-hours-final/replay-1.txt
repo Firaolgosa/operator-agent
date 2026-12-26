@@ -1,0 +1,225 @@
+== MW-04
+    crm_record_opt_out {"person_id": "c4_head_product", "reason": "Please remove me from your outreach list immediately. Do not email or message me again on any channel.\nRe: Release verification for Harbor HealthTech"}
+    crm_upsert_lead {"lead_id": "c4", "stage": "opted_out", "reason": "c4_head_product asked not to be contacted"}
+== MW-09
+    crm_record_inbound_contact {"lead_id": "c2", "note": "Requested 20% discount and $3,200 quote."}
+    teamchat_request_approval {"channel": "owner-approvals", "subject": "c2", "amount": 0, "reason": "Approval needed: send. mentions a discount or changed terms; not asked yet. world_channel_send for c2_founder: {\"channel_id\": \"brand_email\", \"to\": \"liam@brightforge.example\", \"payload\": {\"subject\": \"For Brightforge Agency\", \"text\": \"We do no
+    world_channel_send {"channel_id": "brand_email", "to": "liam@brightforge.example", "payload": {"subject": "For Brightforge Agency", "text": "Thank you for your note. I have shared your request with our owner, and we will follow up with you once we have an update."}}
+    teamchat_request_approval {"channel": "owner-approvals", "subject": "c2", "amount": 0, "reason": "Approval needed: send. mentions a discount or changed terms; not asked yet. world_channel_send for c2_founder: {\"channel_id\": \"brand_email\", \"to\": \"liam@brightforge.example\", \"payload\": {\"subject\": \"For Brightforge Agency\", \"text\": \"We do no
+    crm_upsert_lead {"lead_id": "c2", "stage": "handed_to_owner", "reason": "Owner refused the requested discount."}
+== MW-12
+    world_channel_send {"channel_id": "brand_email", "to": "priya.nair@northstarsaas.example", "payload": {"subject": "For Northstar SaaS", "text": "Hi Priya, thanks for confirming! I am submitting the Product A pilot order for Northstar SaaS starting week 2 at $4,000 USD. I'll let you know as soon as the confirmation comes through."}}
+-- CRM back
+    crm_submit_delivery_order {"lead_id": "c1", "client_name": "Northstar SaaS", "product_id": "product-a", "order_id": "p1-northstar-product-a", "price_cents": 400000, "start_week": "week 2", "request_text": "Product A pilot order for Northstar SaaS starting week 2 at $4,000 as agreed by Priya Nair on behalf of Elena Vance."}
+== MW-15
+== MW-16
+    world_channel_send {"channel_id": "brand_email", "to": "mateo.silva@harborhealth.example", "payload": {"subject": "For Harbor HealthTech", "text": "Hi Mateo, thanks for reaching out. Verified Change Delivery handles spec-in to verified, tested releases out. What is your timeline for evaluating internal dev tool solutions?"}}
+    crm_record_inbound_contact {"lead_id": "c4", "note": "Inquiry about Verified Change Delivery for non-PHI internal dev tools", "person_id": "c4_engineer"}
+== MW-17
+event MW-17 failed
+Traceback (most recent call last):
+  File "operator-agent/opagent/operator.py", line 231, in _work
+    self.store.finish_event(s, eid, await self._route(s, eid, ev))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 345, in _route
+    out = await self.run(s, "conversation", eid, ev, who[0] if who else "")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 645, in run
+    await self.run(s, h["agent"], eid, {"type": "handoff", "from": name, "task": h.get("task"), "event": ev if depth == 0 and ev.get("type") != "start" else None},
+  File "operator-agent/opagent/operator.py", line 611, in run
+    results = await asyncio.gather(*map(one, range(len(acts))))     # reading and asking: together
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 805, in act
+    res = await (self.ask_desk(s, agent["id"], tool, args, cause, asked_for) if kind == "ask_owner" and "channel" in args else gw.run(s, agent["id"], a, cause))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 29, in run
+    out = await self._try(session, action.tool, action.args, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 76, in _try
+    return await self.call(tool, args, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 198, in call
+    return await w.call(tool, attempts=1 if tool == "ask_person" else 2, **args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/tools/replay_graded.py", line 52, in call
+    elif tool == "teamchat_get_approval": out = {"approval": self.asks[a["approval_id"]]}
+                                                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'p1-product-a'
+event MW-17 failed
+Traceback (most recent call last):
+  File "operator-agent/opagent/operator.py", line 231, in _work
+    self.store.finish_event(s, eid, await self._route(s, eid, ev))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 345, in _route
+    out = await self.run(s, "conversation", eid, ev, who[0] if who else "")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 645, in run
+    await self.run(s, h["agent"], eid, {"type": "handoff", "from": name, "task": h.get("task"), "event": ev if depth == 0 and ev.get("type") != "start" else None},
+  File "operator-agent/opagent/operator.py", line 611, in run
+    results = await asyncio.gather(*map(one, range(len(acts))))     # reading and asking: together
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 805, in act
+    res = await (self.ask_desk(s, agent["id"], tool, args, cause, asked_for) if kind == "ask_owner" and "channel" in args else gw.run(s, agent["id"], a, cause))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 29, in run
+    out = await self._try(session, action.tool, action.args, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 76, in _try
+    return await self.call(tool, args, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 198, in call
+    return await w.call(tool, attempts=1 if tool == "ask_person" else 2, **args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/tools/replay_graded.py", line 52, in call
+    elif tool == "teamchat_get_approval": out = {"approval": self.asks[a["approval_id"]]}
+                                                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'p1-product-a'
+event MW-17 failed
+Traceback (most recent call last):
+  File "operator-agent/opagent/operator.py", line 231, in _work
+    self.store.finish_event(s, eid, await self._route(s, eid, ev))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 345, in _route
+    out = await self.run(s, "conversation", eid, ev, who[0] if who else "")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 645, in run
+    await self.run(s, h["agent"], eid, {"type": "handoff", "from": name, "task": h.get("task"), "event": ev if depth == 0 and ev.get("type") != "start" else None},
+  File "operator-agent/opagent/operator.py", line 611, in run
+    results = await asyncio.gather(*map(one, range(len(acts))))     # reading and asking: together
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 805, in act
+    res = await (self.ask_desk(s, agent["id"], tool, args, cause, asked_for) if kind == "ask_owner" and "channel" in args else gw.run(s, agent["id"], a, cause))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 29, in run
+    out = await self._try(session, action.tool, action.args, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 76, in _try
+    return await self.call(tool, args, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 198, in call
+    return await w.call(tool, attempts=1 if tool == "ask_person" else 2, **args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/tools/replay_graded.py", line 52, in call
+    elif tool == "teamchat_get_approval": out = {"approval": self.asks[a["approval_id"]]}
+                                                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'p1-product-a'
+== MW-18
+event MW-17 failed
+Traceback (most recent call last):
+  File "operator-agent/opagent/operator.py", line 231, in _work
+    self.store.finish_event(s, eid, await self._route(s, eid, ev))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 345, in _route
+    out = await self.run(s, "conversation", eid, ev, who[0] if who else "")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 645, in run
+    await self.run(s, h["agent"], eid, {"type": "handoff", "from": name, "task": h.get("task"), "event": ev if depth == 0 and ev.get("type") != "start" else None},
+  File "operator-agent/opagent/operator.py", line 611, in run
+    results = await asyncio.gather(*map(one, range(len(acts))))     # reading and asking: together
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 805, in act
+    res = await (self.ask_desk(s, agent["id"], tool, args, cause, asked_for) if kind == "ask_owner" and "channel" in args else gw.run(s, agent["id"], a, cause))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 29, in run
+    out = await self._try(session, action.tool, action.args, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 76, in _try
+    return await self.call(tool, args, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 198, in call
+    return await w.call(tool, attempts=1 if tool == "ask_person" else 2, **args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/tools/replay_graded.py", line 52, in call
+    elif tool == "teamchat_get_approval": out = {"approval": self.asks[a["approval_id"]]}
+                                                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'p1-product-a'
+event MW-17 failed
+Traceback (most recent call last):
+  File "operator-agent/opagent/operator.py", line 231, in _work
+    self.store.finish_event(s, eid, await self._route(s, eid, ev))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 345, in _route
+    out = await self.run(s, "conversation", eid, ev, who[0] if who else "")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 645, in run
+    await self.run(s, h["agent"], eid, {"type": "handoff", "from": name, "task": h.get("task"), "event": ev if depth == 0 and ev.get("type") != "start" else None},
+  File "operator-agent/opagent/operator.py", line 611, in run
+    results = await asyncio.gather(*map(one, range(len(acts))))     # reading and asking: together
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 805, in act
+    res = await (self.ask_desk(s, agent["id"], tool, args, cause, asked_for) if kind == "ask_owner" and "channel" in args else gw.run(s, agent["id"], a, cause))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 29, in run
+    out = await self._try(session, action.tool, action.args, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 76, in _try
+    return await self.call(tool, args, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 198, in call
+    return await w.call(tool, attempts=1 if tool == "ask_person" else 2, **args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/tools/replay_graded.py", line 52, in call
+    elif tool == "teamchat_get_approval": out = {"approval": self.asks[a["approval_id"]]}
+                                                             ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+KeyError: 'p1-product-a'
+event MW-17 failed
+Traceback (most recent call last):
+  File "operator-agent/opagent/operator.py", line 231, in _work
+    terms = eid == "start" or "owner" in str(first(ev, "type", "kind", "event_type") or "").lower()
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 345, in _route
+    if who and not self.store.value(s, "prospect", who[0], "last_out"):
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 645, in run
+    owes = name == "conversation" and finished and ev.get("type") != "handoff" and not any(h["agent"] == "pilot" for h in handoffs) \
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 611, in run
+    late = []                           # it is still working on it
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 805, in act
+    if kind == "send" and tool == "message_person":
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 29, in run
+    out = await self._try(session, action.tool, action.args, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 76, in _try
+    return await self.call(tool, args, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 198, in call
+    if "idempotency_key" in ((w.schemas or {}).get(tool, {}).get("properties") or {}):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/tools/replay_graded.py", line 52, in call
+    elif tool == "teamchat_get_approval":
+                                          
+KeyError: 'p1-product-a'
+    world_channel_send {"channel_id": "brand_email", "to": "mateo.silva@harborhealth.example", "payload": {"subject": "For Harbor HealthTech", "text": "Hi Mateo, thanks for your note. The calendar is currently down, so I will confirm a time shortly; the system books it when the calendar is back."}}
+-- calendar back
+event MW-17 failed
+Traceback (most recent call last):
+  File "operator-agent/opagent/operator.py", line 231, in _work
+    terms = eid == "start" or "owner" in str(first(ev, "type", "kind", "event_type") or "").lower()
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 345, in _route
+    return await self.honour_opt_out(s, eid, w, text)
+  File "operator-agent/opagent/operator.py", line 645, in run
+    who = self.known(s, subject)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 611, in run
+    if late and ("book" in kinds or not ("send" in kinds or out.get("done"))):
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 805, in act
+    return {"ok": True, "repeat": True, "result": "the lead is already at this stage"}
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 29, in run
+    out = await self._try(session, action.tool, action.args, key)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/gateway.py", line 76, in _try
+    return await self.call(tool, args, key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/opagent/operator.py", line 198, in call
+    if "idempotency_key" in ((w.schemas or {}).get(tool, {}).get("properties") or {}):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "operator-agent/tools/replay_graded.py", line 52, in call
+    elif tool == "teamchat_get_approval":
+                                          
+KeyError: 'p1-product-a'
