@@ -41,4 +41,4 @@ cp .env.example .env      # then fill in the model service, and the relay key fo
 
 ## Folders
 
-`opagent/` the system · `registry/` agents, owner, products, tools and their schemas · `market/` simulated prospects and the owner's script · `evals/` cases, runner, results · `week/` the submitted sales weeks, also copied to `memory/` and `traces/` · `runs/` earlier runs kept as evidence · `tools/` counting and checking · `tests/`
+`opagent/` the system · `registry/` agents, owner, products, tools and their schemas · `market/` simulated prospects and the owner's script · `evals/` cases, runner, results · `week/` the submitted sales weeks, also copied to `memory/` and `traces/` · `runs/` earlier runs kept as evidence, with the Sim Hours practice runs in `runs/sim-hours-practice/` and the graded ones in `runs/sim-hours-final/` · `tools/` counting and checking · `tests/`
