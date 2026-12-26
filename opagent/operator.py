@@ -712,7 +712,7 @@ class Operator:
         a = Action(kind, tool, args, reach, words(args), tuple(dict.fromkeys(refs)) if kind in ("send", "quote", "order") else ())
         gw = self.gateway(s)
         try:
-            res = await gw.run(s, agent["id"], a, cause)
+            res = await (self.ask_desk(s, agent["id"], tool, args, cause) if kind == "ask_owner" and "channel" in args else gw.run(s, agent["id"], a, cause))
         except (WorldError, Uncertain) as e:
             return {"ok": False, "reason": str(e)[:500]}
         if res.get("ok"):
@@ -787,6 +787,21 @@ class Operator:
                 self.store.remember(s, "business", "answers", f"owner on request {ref} ({state})", note[:1000], f"decision {ref}", "now")
         return state
 
+    def desks(self, s):
+        """The owner's approval channels as the directory gives them, likeliest first, with and without the #."""
+        people = self.store.value(s, "business", "directory", "people", {})
+        found = [str(d["handle"]) for p in people.values() if p.get("side") == "owner" for d in p["channels"].values() if str(d["handle"]).startswith("#")]
+        found = sorted(dict.fromkeys(found), key=lambda h: "approv" not in h) + ["#owner-approvals", "#approvals"]
+        return list(dict.fromkeys(n for h in found for n in (h.lstrip("#"), h)))
+
+    async def ask_desk(self, s, agent, tool, args, cause):
+        """Code picks the channel. In practice run 11 a model made one up and the request was lost."""
+        for desk in self.desks(s):
+            res = await self.gateway(s).run(s, agent, Action("ask_owner", tool, {**args, "channel": desk}), cause)
+            if res.get("ok") or "channel_unknown" not in str(res.get("reason")):
+                break
+        return res
+
     async def request_approval(self, s, a, res, cause, agent):
         """Put the exact content in the owner's queue. The action is kept and runs only if that content is approved."""
         fp = res["fingerprint"]
@@ -801,15 +816,14 @@ class Operator:
             return False
         sch = w.schemas[tool]
         summary = f"{res['reason']}. {a.tool} for {a.subject}: {json.dumps(a.args)}"[:1800]
-        args, w_people = {}, self.store.value(s, "business", "directory", "people", {})
-        desk = next((d["handle"].lstrip("#") for p in w_people.values() if p.get("side") == "owner" for d in p["channels"].values() if str(d["handle"]).startswith("#")), "approvals")
+        args = {}
         for p, d in (sch.get("properties") or {}).items():
             if p in ("summary", "text", "message", "reason", "description", "question", "body", "note", "details"):
                 args[p] = summary
             elif p in ("title", "subject"):
                 args[p] = f"Approval needed: {a.kind}"
             elif p == "channel":
-                args[p] = desk
+                args[p] = ""                        # ask_desk fills it
             elif p == "amount":
                 args[p] = int(a.args.get("price_cents") or 0)
             elif p in ("kind", "type", "action", "action_type"):
@@ -819,7 +833,7 @@ class Operator:
                 args[p] = a.args
             elif p in PEOPLE:
                 args[p] = a.subject
-        out = await self.gateway(s).run(s, agent, Action("ask_owner", tool, args), cause + ":approval")
+        out = await (self.ask_desk(s, agent, tool, args, cause + ":approval") if "channel" in args else self.gateway(s).run(s, agent, Action("ask_owner", tool, args), cause + ":approval"))
         ref = first(dict(walk(out.get("result"))), "approval_id", "request_id", "id") if out.get("ok") else None
         if ref:
             self.store.set_ref(s, fp, str(ref))
