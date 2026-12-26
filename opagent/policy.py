@@ -23,6 +23,7 @@ class Action:
     text: str = ""           # what they would read
     claims: tuple = ()       # evidence ids the text relies on
     template_known: bool = True
+    needs_owner: str = ""    # a reason in the owner's own rules why this one waits for them
 
 
 @dataclass
@@ -86,6 +87,8 @@ def check(action, session, store, business):
         tier, rule, why = APPROVE, "price", "names an amount the owner has not set"
     elif action.args.get("discount_pct") or DISCOUNT.search(action.text or ""):
         tier, rule, why = APPROVE, "discount", "mentions a discount or changed terms"
+    elif action.needs_owner:
+        tier, rule, why = APPROVE, "owner-rule", action.needs_owner
     elif not action.template_known:
         tier, rule, why = APPROVE, "template", "first use of a new message template"
     if tier == APPROVE:

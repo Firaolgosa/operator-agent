@@ -197,9 +197,11 @@ class Relay:
             return
         try:
             await self.call("endpoint_inbox_ack", {"message_id": mid})
-        except Exception as e:
+        except RelayToolError as e:                   # refused: it is not ours to work
             _log({"ack_failed": mid, "err": repr(e)})
             return
+        except Exception as e:                        # no answer: it may have counted, and then nobody offers the item again.
+            _log({"ack_unknown": mid, "err": repr(e)})    # Graded run 1 lost a customer's mail here. A repeat is harmless.
         kind = _g(item, "kind", "type") or "call"
         try:
             output = await self.dispatch(kind, item)

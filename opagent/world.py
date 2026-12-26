@@ -105,6 +105,7 @@ class World:
         self.url, self.token, self.label = url, token, label
         self.schemas: Optional[Dict[str, dict]] = None
         self.sem = asyncio.Semaphore(int(os.environ.get("WORLD_CONCURRENCY", "12")))
+        self.ask_sem = asyncio.Semaphore(1)       # Sim Hours answers questions to people one at a time, about 20 s each
         os.makedirs(log_dir, exist_ok=True)
         self.log_path = os.path.join(log_dir, "world_calls.jsonl")
 
@@ -149,7 +150,8 @@ class World:
                     return await s.call_tool(tool, mapped)
         s = await self._session()
         try:
-            return await asyncio.wait_for(s.call_tool(tool, mapped), float(os.environ.get("WORLD_CALL_TIMEOUT_S", "45")))
+            limit = float(os.environ.get("WORLD_CALL_TIMEOUT_S", "45")) * (2 if tool == "ask_person" else 1)
+            return await asyncio.wait_for(s.call_tool(tool, mapped), limit)
         except Exception:
             self._drop_session()          # transport trouble: the next attempt opens a new session
             raise
@@ -214,7 +216,8 @@ class World:
         for i in range(attempts):
             t0 = time.time()
             try:
-                async with self.sem:
+                async with (self.ask_sem if tool == "ask_person" else self.sem):
+                    t0 = time.time()
                     res = await self._call_once(tool, mapped)
                 raw = _parse(res)
                 ok, out = unwrap(raw)

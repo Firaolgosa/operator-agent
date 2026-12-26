@@ -129,7 +129,7 @@ class Store:
 
     def withdraw_approvals(self, session):
         """The owner changed a price or rule: nothing approved or waiting under the old one may be used."""
-        self.q("UPDATE approvals SET state='stale' WHERE session=? AND state IN ('waiting','approved')", session)
+        self.q("UPDATE approvals SET state='stale' WHERE session=? AND state IN ('waiting','approved') AND fingerprint NOT LIKE 'question:%'", session)
 
     # checkpoints
     def checkpoint(self, session, thread, step, state):
