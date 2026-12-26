@@ -427,7 +427,8 @@ def test_opt_out_is_personal_and_a_colleague_who_writes_is_answered(tmp_path):
         await op.deliver(ev)
     go(t())
     assert [x["to"] for x in m.did("world_channel_send")] == ["eng@s.example"]
-    assert [x["person_id"] for x in m.did("crm_record_opt_out")] == ["p1_cto"] and "opted_out" not in [x["stage"] for x in m.did("crm_upsert_lead")]
+    assert [x["person_id"] for x in m.did("crm_record_opt_out")] == ["p1_cto"]
+    assert [x["stage"] for x in m.did("crm_upsert_lead")] == ["opted_out", "contacted"]      # closed until the colleague writes to us
 
 
 def test_only_the_owners_side_can_change_terms(tmp_path):
