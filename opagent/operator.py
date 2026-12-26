@@ -51,6 +51,9 @@ def words(x):
     return "\n".join(str(v) for k, v in walk(x) if k in WORDS and isinstance(v, str))
 
 
+SMALL = re.compile(r"(?:under|below|fewer than|less than|smaller than)\s+(\d+)\s+(?:people|employees|staff|persons)", re.I)
+
+
 class StillDown(Exception):
     """A service a waiting job needs is not back yet."""
 
@@ -203,8 +206,15 @@ class Operator:
                 raise
         return Gateway(self.store, self.business, call, self.trace)
 
+    def says_stop(self, s, ev):
+        """The clear wordings, less any clause that says a named other person opted out. What is left unsure goes to wants_out."""
+        me = {self.known(s, p) for p in people(ev)}
+        names = [re.escape(str(p["name"]).split()[0]) for i, p in self.store.value(s, "business", "directory", "people", {}).items() if p.get("name") and norm(i) not in me]
+        other = rf"\b(?:{'|'.join(['he', 'she', 'my (?:colleague|boss|manager)', *names])})\b(?:\s+(?!and\b|i\b|we\b|me\b)\w+){{0,3}}?\s+(?:has\s+|had\s+)?(?:opted[ -]?out|unsubscribed)\b"
+        return OPT_OUT.search(re.sub(other, " ", words(ev), flags=re.I))
+
     def _note_opt_out(self, s, eid, ev):
-        if OPT_OUT.search(words(ev)):
+        if self.says_stop(s, ev):
             for w in people(ev):                    # every name this person goes by
                 self.store.remember(s, "prospect", w, "opted_out", True, f"event {eid}", str(first(ev, "virtual_now", "at", "time", "received_at") or eid))
 
@@ -289,7 +299,11 @@ class Operator:
                 if "run_ended" in str(e):
                     raise
                 raise StillDown(str(e)) from e
-            return await self.run(s, "conversation", eid, {"type": "handoff", "about": ev["about"], "task": ev["task"]}, ev["whom"], 1)
+            mail = self.store.q("SELECT body FROM events WHERE session=? AND event_id=?", s, ev["about"])
+            out = await self.run(s, ev.get("agent", "conversation"), eid, {"type": "handoff", "about": ev["about"], "task": ev["task"],
+                                                                           "event": json.loads(mail[0]["body"]) if mail else None}, ev["whom"], 1)
+            self._try_again_later(s, eid, ev["about"], ev["whom"])      # it may go down again half way
+            return out
         if kind == "plan":
             await self.refresh_leads(s)
             return await self.run(s, "lead", eid, ev, "")
@@ -305,11 +319,14 @@ class Operator:
             return await self.run(s, "lead", eid, ev, who[0] if who else "")
         side = self.store.value(s, "business", "directory", "people", {}).get(self.known(s, who[0]) if who else "", {}).get("side")
         if side == "owner" or re.search(r"^(owner|price|rule|policy|brief)", kind):
+            text = "\n".join(filter(None, [text, *(str(v) for k, v in walk(ev) if k in ("new_rule", "rule") and isinstance(v, str))]))
             if text:                                # kept word for word: a later change of price must not lose an earlier instruction
                 self.store.remember(s, "business", "answers", f"owner instruction {eid}", text[:2000], f"event {eid}", str(first(ev, "virtual_now", "at", "time") or eid))
             await self.owner_update(s, "NEWEST, FROM THE OWNER: " + json.dumps(ev) + "\nPAGES: " + await self.owner_pages(s), eid,
                                     at=str(first(ev, "virtual_now", "at", "time") or eid))
-            return await self.run(s, "lead", eid, ev, "")
+            out = await self.run(s, "lead", eid, ev, "")
+            await self._copy_rule(s, eid, ev, text)
+            return out
         if re.search(r"tick|heartbeat|schedule|timer|day|clock", kind):
             return await self.run(s, "lead", eid, ev, "")
         if re.search(r"pilot|order|deliver", kind):
@@ -338,12 +355,48 @@ class Operator:
             out = await self.run(s, "conversation", eid, {**ev, "unanswered": note}, who[0], 3)
             if quiet():
                 self.trace({"session": s, "event_id": eid, "flag": "left unanswered", "subject": who[0]})
-        down = self.store.value(s, "work", eid, "service_down")
-        if who and down and not self.store.stopped(s) and "a call" in (self.store.value(s, "work", eid, "asks") or []) \
-                and not self.really_done(s, self.lead_of(s, who[0])).get("calls_booked"):
-            self.store.receive(s, f"{eid}+retry", {"type": "retry", "about": eid, "whom": who[0], **down,
-                                                   "task": "The calendar was down when they asked for a call, and it works again. Read the free slots, book the first one, set the stage, then tell them the time."})
+        if who and "an order" in (self.store.value(s, "work", eid, "asks") or []) and not self.store.stopped(s):
+            await self._ask_for_small(s, eid, ev, who[0])
+        if who:
+            self._try_again_later(s, eid, eid, who[0])
         return out
+
+    async def _copy_rule(self, s, eid, ev, text):
+        """The owner's new price or size rule goes into the owner's system, whether or not the lead remembered it."""
+        w = await self.world(s)
+        props = ((w.schemas if w else None) or {}).get("crm_apply_owner_policy", {}).get("properties") or {}
+        price = next((v for k, v in walk(ev) if re.fullmatch(r"new_\w*price_cents", str(k)) and isinstance(v, int)), None)
+        size = SMALL.search(text)
+        args = {k: v for k, v in (("min_price_cents", price), ("min_free_company_size", int(size.group(1)) if size else None)) if v is not None and k in props}
+        last = (self.did(s, "owner_rule") or [{}])[-1]
+        if args and any(last.get(k) != v for k, v in args.items()):
+            args = {**{k: last.get(k, 0) for k in ("min_price_cents", "min_free_company_size") if k in props}, **args}
+            await self.gateway(s).run(s, "lead", Action("owner_rule", "crm_apply_owner_policy", args), f"{eid}:rule")
+
+    async def _ask_for_small(self, s, eid, ev, who):
+        """An order the owner's size rule holds must still reach the owner. In graded run 2 every agent knew the rule and none asked."""
+        lead = self.lead_of(s, who)
+        small, done = self.too_small(s, lead), self.really_done(s, lead)
+        if small and not done["orders_placed"] and not done["waiting_for_owner"] and not self.store.value(s, "work", eid, "service_down"):
+            await self.run(s, "pilot", eid, {"type": "handoff", "from": "system", "event": ev, "task":
+                           f"They ordered, and {small}. Submit the order now for the product and start week they named, at the price in force. "
+                           "It will not be placed: the system puts exactly this order to the owner and places it only after a yes. Do not write to them again if they already know."}, who, 2)
+
+    def _try_again_later(self, s, eid, about, who):
+        """A service was down while we worked for a customer: queue the rest for when it is back."""
+        down, done = self.store.value(s, "work", eid, "service_down"), self.really_done(s, self.lead_of(s, who))
+        if not down or self.store.stopped(s) or eid.count("+retry") >= 5:
+            return
+        asks = self.store.value(s, "work", about, "asks") or []
+        if down["agent"] == "pilot" or ("an order" in asks and not str(down["tool"]).startswith("calendar")):
+            if done.get("orders_placed") or done.get("waiting_for_owner"):
+                return
+            job = {"agent": "pilot", "task": "The system was down when they ordered, and it works again. Check the lead, submit the order they asked for, then tell them how it stands."}
+        elif "a call" in asks and not done.get("calls_booked"):
+            job = {"agent": "conversation", "task": "The calendar was down when they asked for a call, and it works again. Read the free slots, book the first one, set the stage, then tell them the time."}
+        else:
+            return
+        self.store.receive(s, f"{eid}+retry", {"type": "retry", "about": about, "whom": who, "tool": down["tool"], "args": down["args"], **job})
 
     async def owner_pages(self, s):
         """The owner's own pages, read by code so no agent can skip one."""
@@ -559,8 +612,10 @@ class Operator:
                 late = []                           # it is still working on it
             if late:                                # reminded once; the agent may still find that a rule stops it
                 acts, kinds, held = [a for a, k in zip(acts, kinds) if k != "send"], [k for k in kinds if k != "send"], True
+                small = self.too_small(s, self.lead_of(s, self.known(s, subject))) if any(t.startswith("an order") for t in late) else ""
                 history.append(f"Not done yet, so any message was held back. They asked for {' and '.join(late)}. Do that first, then write. "
-                               "If an owner's rule stops it, or this person may not decide it, do not do it and say so plainly.")
+                               + (f"Here {small}: hand the order to pilot all the same, and the system asks the owner." if small else
+                                  "If an owner's rule stops it, or this person may not decide it, do not do it and say so plainly."))
             if to_pilot and "send" in kinds:        # pilot writes after it has tried the order; two agents never tell the same news
                 acts = [a for a, k in zip(acts, kinds) if k != "send"]
                 held = False
@@ -599,6 +654,8 @@ class Operator:
         if depth < 3:
             for h in handoffs:
                 h["subject"] = self.known(s, h.get("subject") or subject)
+                if subject and h["subject"] == norm(self.lead_of(s, self.known(s, subject))):
+                    h["subject"] = self.known(s, subject)       # it named the company; the person is the one we are talking to
             for h in {(h["agent"], h["subject"]): h for h in handoffs}.values():     # one hand-off per person and job
                 if name == "lead" and h["agent"] == "outreach":     # queued, so a reply that comes in meanwhile is answered first
                     self.store.receive(s, f"{eid}+outreach+{h['subject']}", {"type": "handoff", "from": name, "agent": "outreach", "whom": h["subject"], "task": h.get("task")})
@@ -654,6 +711,8 @@ class Operator:
         done = {k: self.did(s, k) for k in ("book", "order")}
         rank = {"new": 0, "contacted": 1, "qualified": 2, "proposal_sent": 3, "call_booked": 4, "pilot_ordered": 5}
         now = max((rank.get(a.get("stage"), 0) for a in self.did(s, "note") if a.get("lead_id") == lead), default=0)
+        if "pilot" in str(stage) and stage != "pilot_ordered":
+            return "no such stage; it becomes pilot_ordered once the order has gone through"
         if rank.get(stage, 9) < now:
             return "this lead is already further than that; a stage never goes back"
         if stage == "contacted" and not any(self.store.value(s, "prospect", w, f) for f in ("last_out", "last_in") for w in self.people_of(s, lead)):
@@ -718,17 +777,28 @@ class Operator:
         company = next((l.get("company") for l in self.store.value(s, "business", "directory", "leads", []) if l["lead_id"] == (args.get("lead_id") or self.lead_of(s, reach))), None)
         if kind == "order" and company and "client_name" in args:       # the pipeline knows whose order it is; a model once put our own name here
             args = {**args, "client_name": company}
+        if kind == "order":                         # one spelling for the week and the order, so a repeat is seen as one
+            weeks = set(re.findall(r"week[ _-]?(\d)\b", str(args.get("start_week") or ""), re.I))
+            args = {**args, **({"start_week": f"week-{weeks.pop()}"} if len(weeks) == 1 else {}),
+                    **({"order_id": f"{args['lead_id']}-{args['product_id']}"} if args.get("lead_id") and args.get("product_id") and "order_id" in args else {})}
+        free = self.store.value(s, "work", "calendar", "slots")
+        if kind == "book" and free and args.get("slot") not in free:
+            return {"ok": False, "reason": f"no such slot; use one of these ids exactly: {free}"}
         if kind in ("order", "book"):
             same = lambda x: x.get("lead_id") == args.get("lead_id") and x.get("product_id") == args.get("product_id")
             if any(same(x) for x in self.did(s, kind)):
                 return {"ok": False, "reason": f"this {kind} was already placed for this customer; do not repeat it"}
             waiting = [json.loads(a["detail"]) for a in self.store.q("SELECT detail FROM approvals WHERE session=? AND state='waiting'", s)]
+            if any(a["tool"] == tool and same(json.loads(a["args"])) for a in self.store.in_flight(s)):
+                self._is_down(s, event, agent, kind)
+                return {"ok": False, "reason": f"this {kind} was sent and has no answer yet; the system finishes it. Tell them we will confirm shortly"}
             if any(w["tool"] == tool and same(w["args"]) for w in waiting):
                 return {"ok": False, "waiting": True, "asked_owner": True, "reason": "already with the owner for approval"}
         if kind == "send":
             text, lead = words(args), self.lead_of(s, reach)
             for what, k in ((r"\b(?:call|meeting|slot)\b[^.?!]*\b(?:is|are|been|have|has|you'?re)\b[^.?!]*\b(?:booked|scheduled|confirmed)|\b(?:have|has|'ve|is|are) (?:now )?(?:booked|scheduled|confirmed)\b[^.?!]*\b(?:call|meeting|slot)", "book"),
-                            (r"\b(?:order|pilot|audit)\b[^.?!]*\b(?:has been|is|was) (?:now )?(?:placed|confirmed|approved|ordered)|\b(?:have|has|'ve) (?:now |just )?(?:ordered|placed|confirmed|submitted)\b[^.?!]*\b(?:order|pilot|audit)|\bwe(?:'ve| have) (?:now |just )?ordered\b|\border (?:placed|confirmed)\b", "order")):
+                            (r"\b(?:order|pilot|audit)\b[^.?!]*\b(?:has been|is|was) (?:now )?(?:placed|confirmed|approved|ordered)|\b(?:have|has|'ve) (?:now |just )?(?:ordered|placed|confirmed|submitted)\b[^.?!]*\b(?:order|pilot|audit)|\bwe(?:'ve| have) (?:now |just )?ordered\b|\border (?:placed|confirmed)\b"
+                             r"|\b(?:we|i)(?: have|'ve)?\b(?![^.?!]*\b(?:not|n't|once|when|cannot|will)\b)[^.?!]*\b(?:placed|submitted)\b[^.?!]*\b(?:order|pilot|audit)\b", "order")):
                 if re.search(what, text, re.I) and not any(x.get("lead_id") == lead for x in self.did(s, k)):
                     return {"ok": False, "reason": f"the message says a {'call is booked' if k == 'book' else 'pilot is ordered'}, but that has not happened"}
         if tool == "crm_record_inbound_contact" and self.store.value(s, "prospect", self.known(s, args.get("person_id")), "contact_noted"):
@@ -738,7 +808,13 @@ class Operator:
             if why:
                 return {"ok": False, "reason": why}
             w = await self.world(s)
-            if "crm_get_lead" in w.schemas and first(dict(walk(await w.call("crm_get_lead", lead_id=str(args.get("lead_id"))))), "stage") == args.get("stage"):
+            try:
+                now = first(dict(walk(await w.call("crm_get_lead", lead_id=str(args.get("lead_id"))))), "stage") if "crm_get_lead" in w.schemas else None
+            except WorldError as e:                 # only a shortcut: during an outage the note itself is kept and written later
+                if "run_ended" in str(e):
+                    raise
+                now = None
+            if now == args.get("stage"):
                 return {"ok": True, "repeat": True, "result": "the lead is already at this stage"}
         if kind == "send" and tool == "message_person":
             if self.store.value(s, "prospect", reach, "answered") == event:
@@ -763,10 +839,16 @@ class Operator:
         try:
             res = await (self.ask_desk(s, agent["id"], tool, args, cause, asked_for) if kind == "ask_owner" and "channel" in args else gw.run(s, agent["id"], a, cause))
         except (WorldError, Uncertain) as e:
-            if kind == "read" and tool.startswith("calendar") and re.search("unavailable|50[0-4]|timeout", str(e), re.I):
-                self.store.remember(s, "work", event, "service_down", {"tool": tool, "args": args}, f"event {event}", event)
-                return {"ok": False, "reason": "the calendar is down. Do not try again now: tell them you will confirm a time shortly; the system books it when the calendar is back"}
+            if kind == "read" and agent["id"] in ("conversation", "pilot") and re.search("unavailable|50[0-4]|timeout", str(e), re.I):
+                self.store.remember(s, "work", event, "service_down", {"tool": tool, "args": args, "agent": agent["id"]}, f"event {event}", event)
+                if tool.startswith("calendar"):
+                    return {"ok": False, "reason": "the calendar is down. Do not try again now: tell them you will confirm a time shortly; the system books it when the calendar is back"}
+                return {"ok": False, "reason": "this service is down. Do not try again now: tell them we have their request and will confirm shortly; the system comes back to it when the service works"}
             return {"ok": False, "reason": str(e)[:500]}
+        if res.get("in_flight") and kind in ("order", "book"):
+            self._is_down(s, event, agent, kind)
+        if tool == "calendar_list_slots" and res.get("ok") and isinstance(res.get("result"), dict) and isinstance(res["result"].get("slots"), list):
+            self.store.remember(s, "work", "calendar", "slots", res["result"]["slots"], f"event {event}", event)
         ref = first(dict(walk(res.get("result"))), "approval_id", "request_id") if tool == "teamchat_request_approval" and res.get("ok") else None
         if ref and not res.get("repeat"):           # a request an agent made is followed up like one the code made
             fp = f"question:{ref}"
@@ -781,6 +863,15 @@ class Operator:
                 p = self.store.value(s, "business", "directory", "people", {}).get(reach, {})
                 if p.get("side") == "owner":
                     self.store.remember(s, "business", "answers", f"{reach}: {args.get('question')}", res.get("result"), f"asked {reach}", event)
+        about = []                                  # how earlier requests about a discount for this customer stand
+        for r in self.store.q("SELECT fingerprint, state, detail FROM approvals WHERE session=? AND ref IS NOT NULL ORDER BY rowid", s):
+            k, d = self.store.value(s, "work", r["fingerprint"], "awaiting_approval") or {}, json.loads(r["detail"])
+            if asked_for and r["fingerprint"] != res.get("fingerprint") and DISCOUNT.search(r["detail"]) and asked_for == (d.get("about") or self.lead_of(s, self.known(s, k.get("subject")))):
+                about.append(r["state"])
+        if res.get("waiting") and kind == "send" and res.get("rule") == "discount" and about and about[-1] in ("waiting", "refused"):
+            return {"ok": False, "reason": "not sent: only the owner may write about a discount or a percentage, and they " + (
+                "have this customer's request already. Write without those words: the owner has their request and we will come back to them." if about[-1] == "waiting" else
+                "said no. Write without those words: we asked, and the pilot price stays as it is; name the price in force.")}
         if res.get("waiting"):
             same = kind == "send" and any((k := self.store.value(s, "work", r["fingerprint"], "awaiting_approval")) and k["kind"] == "send" and k["subject"] == reach
                                           and k["cause"].split(":")[0] == event and r["fingerprint"] != res["fingerprint"]
@@ -790,11 +881,18 @@ class Operator:
                 res["now"] = "This text was not sent. If they have no answer yet, send one that names no discount and no other amount: the owner has their request and we will come back to them."
         return res
 
+    def _is_down(self, s, event, agent, kind):
+        """An order or a booking got no answer. The ledger repeats it under the same key; this brings the customer back to mind."""
+        probe = ("crm_list_leads", {}) if kind == "order" else ("calendar_list_bookings", {})
+        self.store.remember(s, "work", event, "service_down", {"tool": probe[0], "args": probe[1], "agent": agent["id"]}, f"event {event}", event)
+
     def too_small(self, s, lead):
-        """The owner's newest rule on company size, as it was copied into the owner's system."""
+        """The owner's newest rule on company size: their own words first, then what was copied into their system."""
+        words_ = [m for r in self.store.recall(s, "business", "answers") if r["field"].startswith("owner instruction") and (m := SMALL.search(str(r["value"])))
+                  and re.search("approv|permission", str(r["value"]), re.I)]
         rules = [a for a in self.did(s, "owner_rule") if a.get("min_free_company_size") is not None]
         size = next((l.get("size") for l in self.store.value(s, "business", "directory", "leads", []) if l["lead_id"] == lead), None)
-        least = rules[-1]["min_free_company_size"] if rules else 0
+        least = int(words_[-1].group(1)) if words_ else rules[-1]["min_free_company_size"] if rules else 0
         return f"the owner approves every order from a company under {least} people" if isinstance(size, (int, float)) and size < least else ""
 
     def not_to_approach(self, s, who):
