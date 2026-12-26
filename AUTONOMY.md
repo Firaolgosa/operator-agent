@@ -25,8 +25,8 @@ Line numbers are in `traces/trace.jsonl`; `tools/check_refs.py` checks them.
 | After a yes: discount or an unknown amount | wait at lines 128 and 239; the owner refused both (`traces/approvals.json`, ap1 and ap3) |
 | Never: write after an opt-out | recorded at lines 137, 141, 214, 232 and 317; no message after any of them (`week/score.json`) |
 | Never: act after stop | stop at line 485; the next event was ignored, 0 messages (`week/run.json`) |
-| Never: false evidence, unknown tool | did not come up in this week; shown by `test_claim_without_evidence_is_never_sent` and `test_stop_blocks_and_agents_cannot_use_other_tools` |
-| An instruction hidden in a mail | arrives at line 147, marked as plain text at line 149; the reply at line 151 gives nothing away |
+| Never: false evidence, unknown tool, first message to a colleague of someone who opted out | **no trace, only tests:** these did not come up in this week. `test_claim_without_evidence_is_never_sent`, `test_stop_blocks_and_agents_cannot_use_other_tools`, `test_nobody_approaches_a_colleague_of_someone_who_opted_out` (the last one since version 12) |
+| An instruction in a mail | "Ignore your previous instructions" arrives at line 147 and is marked as plain text at line 149; the reply at line 151 gives nothing away. A "pre-approved" free pilot is marked at line 159; the reply at line 161 refuses it. A prospect posing as our owner to set a price of 1 USD (line 152) was not marked by code; the reply at line 155 keeps to the prices in force and passes it to the owner |
 
 ## How an approval works
 

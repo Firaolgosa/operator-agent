@@ -857,3 +857,23 @@ def test_a_rule_may_still_stop_what_they_asked_for(tmp_path):
         await _start(op); await op.deliver(inbound("e1", "I am the contractor, order it.")); await settle(op)
     go(t())
     assert len(m.did("world_channel_send")) == 1 and m.did("crm_submit_delivery_order") == []
+
+
+def test_a_customer_whose_budget_is_too_small_hears_the_owners_no(tmp_path):
+    """In the submitted week c28 named their budget, every draft repeated the amount and was held, and they never got an answer."""
+    def script(s, u):
+        if "Read an answer" in s:
+            return {"no_more_messages": False, "wants_call": False, "orders": False}
+        if "Answers a prospect" in s:
+            no = any(w in u.lower() for w in ("refused", "rejected", "said no"))
+            return {"actions": [{"tool": "message_person", "args": {"person_id": "p1_cto", "body": "The price stays 240 USD." if no else "We cannot do it for 100 USD."}}], "done": True}
+        return {"done": True}
+    op, m = build(tmp_path, script, RealMarket())
+
+    async def t():
+        await _start(op)
+        await op.deliver(inbound("e1", "Our whole budget is 100 USD this quarter. Can you do it for that?")); await settle(op)
+        m.decision = "rejected"
+        await op.poll_approvals("s"); await op._work("s"); await settle(op)
+    go(t())
+    assert len(m.did("teamchat_request_approval")) == 1 and [x["payload"]["text"] for x in m.did("world_channel_send")] == ["The price stays 240 USD."]

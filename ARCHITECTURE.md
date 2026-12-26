@@ -30,6 +30,18 @@ event (reply, tick, owner's change, decision, delivery update)
 - **The opt-out check is not an agent.** It answers yes or no and holds no tools.
 - **Research is rarely used** in the simulated market, because the pipeline already holds need and role. It stays for markets where it does not; see the known gaps in `CLAIMS.md`.
 
+**What each choice did, measured in the submitted week** (`tools/measure_split.py` counts these from `traces/` and `week/`):
+
+| Choice | Effect | Cost |
+|---|---|---|
+| Each prospect gets its own small context | a turn of the conversation agent holds 5,778 characters, the lead's 23,330 (middle values) | hand-offs must carry the task |
+| Only pilot can order | 3 orders put forward, all by pilot, all held until the owner's yes; none by the agent being persuaded | 18 of 207 model calls |
+| The opt-out check runs before any agent | with a model that keeps writing after an opt-out: version 3, without it, failed 3 of 3 plays (`evals/results/v3-worst.json`); version 4, with it, passed 3 of 3 (`v4.json`) | 36 of 207 model calls, one short message each |
+| One worker and one ledger, customers first | no message, order or call made twice, through two kills (`week/score.json`) | a customer waited 24 seconds for an answer in the middle case, 228 at worst |
+| A research agent | none: 0 calls | one record to maintain |
+
+We never ran the same week with one agent doing everything, so these numbers show what the split did, not that one agent would have done worse.
+
 ## Persist and resume
 
 Everything is in one SQLite file: events, plan checkpoints, the action ledger, memory, approvals. An event is stored before it is answered. A model's plan is stored before its first action, so a restart carries out the same plan and does not ask for a new one. Each action has a key made from the event, the step and the arguments. After a crash the ledger's open intents are sent again with the same key, and the service drops the repeat. `market/week.py` tests this with a real `kill -9` after a message is delivered and before the agent hears so.
@@ -42,7 +54,7 @@ Everything is in one SQLite file: events, plan checkpoints, the action ledger, m
 
 ## Adding something
 
-- **A product:** one file in `registry/products/`. The release check audit entered this way; eval `second-product-from-its-entry` sells it with no other change.
+- **A product:** one file in `registry/products/`. The release check audit entered this way, and the same agents sold it in the submitted week (order `p1-release-check-audit-c20`, `week/score.json`).
 - **An owner's rule:** the owner writes it; it is kept word for word and reaches every agent that needs it with the next event. A new price replaces the old one at once.
 - **An agent:** one file in `registry/agents/`. It inherits the shared rules and cannot drop them.
 - **A tool:** one line in `registry/tools.yaml`. A tool with no line is refused.

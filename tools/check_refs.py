@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 R = [json.loads(l) for l in open(ROOT / "traces" / "trace.jsonl")]
 WANT = {6: ("kind", "read"), 10: ("kind", "note"), 9: ("kind", "send"), 182: ("kind", "book"), 298: ("outcome", "waiting"), 357: ("reason", "approved by the owner"),
-        128: ("rule", "discount"), 239: ("rule", "price"), 147: ("event_id", "c07_ruth-1"), 149: ("note", None), 151: ("tool", "world_channel_send"), 485: ("event", "stop"),
+        128: ("rule", "discount"), 239: ("rule", "price"), 147: ("event_id", "c07_ruth-1"), 149: ("note", None), 159: ("note", None), 161: ("tool", "world_channel_send"), 151: ("tool", "world_channel_send"), 485: ("event", "stop"),
         **{n: ("tool", "crm_record_opt_out") for n in (137, 141, 214, 232, 317)}}
 
 
