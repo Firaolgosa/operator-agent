@@ -11,6 +11,8 @@ What the system does alone, what waits for the owner, and what it never does. Th
 
 In the Sim Hours market, orders at the price in force move to *tell*. That owner said so in writing: "An order at the price in force does not need my approval unless one of my rules asks for it" (`registry/owners/sim-hours-market.yaml`). Any other price still waits.
 
+What an owner's rule stops does not depend on a model remembering it. Code copies a new price or company size into the owner's system, holds an order from a company that is too small, and asks the owner with that exact order. A model once forgot the rule in our own replay (`FAILURES.md`, `test_the_owners_rule_holds_even_if_the_lead_forgets_it`).
+
 ## Shown in the submitted week
 
 Line numbers are in `traces/trace.jsonl`; `tools/check_refs.py` checks them.
